@@ -13,6 +13,5 @@
   :depends-on (:r-clip
                :lass
                :parenscript
-               :drakma
-               :babel
+               :cl-smtp
                (:interface :server)))

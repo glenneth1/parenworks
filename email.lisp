@@ -1,60 +1,51 @@
 (in-package #:parenworks)
 
-;;; Email sending via Resend API
+;;; Email sending via SMTP
 
-(defvar *resend-api-key* nil
-  "Resend API key, loaded from secrets file on server.")
+(defvar *smtp-host* "mail.privateemail.com"
+  "SMTP server hostname.")
 
-(defvar *contact-email* "hello@parenworks.systems"
+(defvar *smtp-port* 465
+  "SMTP server port (SSL).")
+
+(defvar *smtp-user* nil
+  "SMTP username, loaded from secrets file.")
+
+(defvar *smtp-password* nil
+  "SMTP password, loaded from secrets file.")
+
+(defvar *contact-email* "hello@paren.works"
   "Email address to receive contact form submissions.")
 
-(defvar *from-email* "ParenWorks <hello@parenworks.systems>"
-  "Email address to send from (verified in Resend).")
+(defvar *from-email* "hello@paren.works"
+  "Email address to send from.")
 
-(defun load-resend-api-key ()
-  "Load the Resend API key from the secrets file."
-  (let ((key-file "/opt/parenworks/secrets/resend-api-key"))
-    (when (probe-file key-file)
-      (with-open-file (stream key-file :direction :input)
-        (setf *resend-api-key* (string-trim '(#\Space #\Newline #\Return) 
-                                            (read-line stream nil ""))))
-      (format t "~&Loaded Resend API key~%"))))
-
-(defun escape-json-string (str)
-  "Escape special characters for JSON string."
-  (with-output-to-string (out)
-    (loop for char across str do
-      (case char
-        (#\" (write-string "\\\"" out))
-        (#\\ (write-string "\\\\" out))
-        (#\Newline (write-string "\\n" out))
-        (#\Return (write-string "\\r" out))
-        (#\Tab (write-string "\\t" out))
-        (otherwise (write-char char out))))))
+(defun load-smtp-credentials ()
+  "Load SMTP credentials from the secrets file."
+  (let ((creds-file "/opt/parenworks/secrets/smtp-credentials"))
+    (when (probe-file creds-file)
+      (with-open-file (stream creds-file :direction :input)
+        (setf *smtp-user* (string-trim '(#\Space #\Newline #\Return) 
+                                       (read-line stream nil "")))
+        (setf *smtp-password* (string-trim '(#\Space #\Newline #\Return) 
+                                           (read-line stream nil ""))))
+      (format t "~&Loaded SMTP credentials~%"))))
 
 (defun send-email (to subject body &key (from *from-email*))
-  "Send an email via Resend API."
-  (unless *resend-api-key*
-    (error "Resend API key not configured"))
-  (let* ((escaped-body (escape-json-string body))
-         (escaped-subject (escape-json-string subject))
-         (payload (format nil "{\"from\":\"~A\",\"to\":[\"~A\"],\"subject\":\"~A\",\"text\":\"~A\"}"
-                          from to escaped-subject escaped-body))
-         (result (drakma:http-request "https://api.resend.com/emails"
-                                      :method :post
-                                      :content-type "application/json"
-                                      :additional-headers 
-                                      `(("Authorization" . ,(format nil "Bearer ~A" *resend-api-key*)))
-                                      :content payload))
-         (result-string (if (stringp result) result (babel:octets-to-string result))))
-    (format t "~&Resend API response: ~A~%" result-string)
-    (if (search "\"id\":" result-string)
-        (progn
-          (format t "~&Email sent successfully to ~A~%" to)
-          t)
-        (progn
-          (format t "~&Email send failed: ~A~%" result-string)
-          nil))))
+  "Send an email via SMTP."
+  (unless (and *smtp-user* *smtp-password*)
+    (error "SMTP credentials not configured"))
+  (handler-case
+      (progn
+        (cl-smtp:send-email *smtp-host* from to subject body
+                            :port *smtp-port*
+                            :ssl :tls
+                            :authentication `(,*smtp-user* ,*smtp-password*))
+        (format t "~&Email sent successfully to ~A~%" to)
+        t)
+    (error (e)
+      (format t "~&Email send failed: ~A~%" e)
+      nil)))
 
 (defun send-contact-form-email (name email message)
   "Send a contact form submission email."
@@ -63,5 +54,5 @@
                       name email message)))
     (send-email *contact-email* subject body)))
 
-;; Load API key when this file is loaded
-(load-resend-api-key)
+;; Load credentials when this file is loaded
+(load-smtp-credentials)
