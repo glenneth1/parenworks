@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About - ParenWorks Systems</title>
-    <meta name="description" content="Learn about ParenWorks Systems and my mission to innovate with Common Lisp" />
+    <title>About - Paren.Works</title>
+    <meta name="description" content="Learn about Paren.Works and my mission to innovate with Common Lisp" />
     <link rel="icon" type="image/svg+xml" href="../static/favicon.svg" @href="/static/parenworks/favicon.svg" />
     <link rel="stylesheet" type="text/css" href="../static/parenworks.css" @href="/static/parenworks/parenworks.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
     <nav class="navbar">
       <div class="nav-container">
         <a href="/" class="logo">
-          <span class="paren">(</span>ParenWorks<span class="paren">)</span>
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
         </a>
         <ul class="nav-links">
           <li><a href="/">Home</a></li>
@@ -28,7 +28,7 @@
     
     <main>
       <section class="page-header">
-        <h1>About ParenWorks Systems</h1>
+        <h1>About Paren.Works</h1>
         <p class="page-subtitle">Pioneering solutions through the power of Lisp</p>
       </section>
 
@@ -36,7 +36,7 @@
         <div class="about-section">
           <h2>My Mission</h2>
           <p>
-            At ParenWorks Systems, I believe that the right tools make all the difference. 
+            At Paren.Works, I believe that the right tools make all the difference. 
             Common Lisp, with its unparalleled expressiveness and flexibility, is my tool of choice 
             for tackling the most challenging systems development problems.
           </p>
@@ -102,7 +102,7 @@
     <footer>
       <div class="footer-container">
         <div class="footer-brand">
-          <span class="paren">(</span>ParenWorks<span class="paren">)</span>
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
           <p>Innovative Common Lisp Solutions</p>
         </div>
         <div class="footer-links">
@@ -112,7 +112,7 @@
           <a href="/contact">Contact</a>
         </div>
         <div class="footer-copy">
-          <p>&copy; 2026 ParenWorks Systems. All rights reserved.</p>
+          <p>&copy; 2026 Paren.Works. All rights reserved.</p>
         </div>
       </div>
     </footer>

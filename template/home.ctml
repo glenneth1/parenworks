@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ParenWorks Systems - Common Lisp Solutions</title>
-    <meta name="description" content="ParenWorks Systems - Innovative Common Lisp Solutions for Complex Problems" />
+    <title>Paren.Works - Common Lisp Solutions</title>
+    <meta name="description" content="Paren.Works - Innovative Common Lisp Solutions for Complex Problems" />
     <link rel="icon" type="image/svg+xml" href="../static/favicon.svg" @href="/static/parenworks/favicon.svg" />
     <link rel="stylesheet" type="text/css" href="../static/parenworks.css" @href="/static/parenworks/parenworks.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
     <nav class="navbar">
       <div class="nav-container">
         <a href="/" class="logo">
-          <span class="paren">(</span>ParenWorks<span class="paren">)</span>
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
         </a>
         <ul class="nav-links">
           <li><a href="/" class="active">Home</a></li>
@@ -44,7 +44,7 @@
           </div>
         </div>
         <div class="hero-visual">
-          <pre class="code-block"><code><span class="comment">;;; The ParenWorks way</span>
+          <pre class="code-block"><code><span class="comment">;;; The Paren.Works way</span>
 <span class="keyword">(defpackage</span> <span class="symbol">#:your-solution</span>
   <span class="keyword">(:use</span> <span class="symbol">#:cl</span> <span class="symbol">#:innovation</span><span class="keyword">))</span>
 
@@ -91,7 +91,7 @@
     <footer>
       <div class="footer-container">
         <div class="footer-brand">
-          <span class="paren">(</span>ParenWorks<span class="paren">)</span>
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
           <p>Innovative Common Lisp Solutions</p>
         </div>
         <div class="footer-links">
@@ -101,7 +101,7 @@
           <a href="/contact">Contact</a>
         </div>
         <div class="footer-copy">
-          <p>&copy; 2026 ParenWorks Systems. All rights reserved.</p>
+          <p>&copy; 2026 Paren.Works. All rights reserved.</p>
         </div>
       </div>
     </footer>

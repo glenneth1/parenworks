@@ -49,7 +49,7 @@
 
 (defun send-contact-form-email (name email message)
   "Send a contact form submission email."
-  (let ((subject (format nil "ParenWorks Contact: ~A" name))
+  (let ((subject (format nil "Paren.Works Contact: ~A" name))
         (body (format nil "New contact form submission:~%~%Name: ~A~%Email: ~A~%~%Message:~%~A"
                       name email message)))
     (send-email *contact-email* subject body)))
