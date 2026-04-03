@@ -5,8 +5,8 @@
 (defvar *smtp-host* "mail.privateemail.com"
   "SMTP server hostname.")
 
-(defvar *smtp-port* 465
-  "SMTP server port (SSL).")
+(defvar *smtp-port* 587
+  "SMTP server port (STARTTLS).")
 
 (defvar *smtp-user* nil
   "SMTP username, loaded from secrets file.")
@@ -39,7 +39,7 @@
       (progn
         (cl-smtp:send-email *smtp-host* from to subject body
                             :port *smtp-port*
-                            :ssl :tls
+                            :ssl :starttls
                             :authentication `(,*smtp-user* ,*smtp-password*))
         (format t "~&Email sent successfully to ~A~%" to)
         t)
