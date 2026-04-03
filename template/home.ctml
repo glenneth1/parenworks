@@ -21,6 +21,7 @@
           <li><a href="/" class="active">Home</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/services">Services</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
@@ -81,6 +82,25 @@
         </div>
       </section>
 
+      <section class="portfolio-preview">
+        <h2>Selected Work</h2>
+        <div class="portfolio-preview-grid">
+          <a href="/portfolio/clabber" class="portfolio-preview-card">
+            <h3>CLabber</h3>
+            <p>A modular terminal messaging client in Common Lisp, built around fast keyboard workflows, native XMPP protocol handling, and end-to-end encryption.</p>
+            <span class="portfolio-link">View project →</span>
+          </a>
+          <a href="/portfolio/workbench" class="portfolio-preview-card">
+            <h3>Workbench</h3>
+            <p>A lightweight browser-based operations system for tracking projects, clients, notes, and workflow status for small teams.</p>
+            <span class="portfolio-link">View project →</span>
+          </a>
+        </div>
+        <div class="portfolio-preview-cta">
+          <a href="/portfolio" class="btn btn-secondary">View Full Portfolio →</a>
+        </div>
+      </section>
+
       <section class="cta-section">
         <h2>Ready to Innovate?</h2>
         <p>Let's discuss how Common Lisp can transform your next project.</p>
@@ -98,6 +118,7 @@
           <a href="/">Home</a>
           <a href="/about">About</a>
           <a href="/services">Services</a>
+          <a href="/portfolio">Portfolio</a>
           <a href="/contact">Contact</a>
         </div>
         <div class="footer-copy">

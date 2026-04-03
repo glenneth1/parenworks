@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CLabber — A Common Lisp Terminal Chat Client - Paren.Works</title>
+    <meta name="description" content="CLabber is a terminal-based XMPP client written in Common Lisp with native protocol handling, OMEMO encryption, and a widget-based multi-pane interface." />
+    <link rel="icon" type="image/svg+xml" href="../static/favicon.svg" @href="/static/parenworks/favicon.svg" />
+    <link rel="stylesheet" type="text/css" href="../static/parenworks.css" @href="/static/parenworks/parenworks.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="logo">
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/portfolio" class="active">Portfolio</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <main>
+      <section class="case-study-header">
+        <a href="/portfolio" class="back-link">← Back to Portfolio</a>
+        <div class="case-study-title">
+          <span class="portfolio-tag">Terminal Client</span>
+          <h1>CLabber</h1>
+          <p class="case-study-tagline">A keyboard-driven terminal chat client built in Common Lisp</p>
+        </div>
+      </section>
+
+      <section class="case-study-content">
+
+        <div class="case-study-section">
+          <h2>Overview</h2>
+          <p>
+            CLabber is a terminal-based XMPP messaging client written in Common Lisp, designed around a fast 
+            keyboard workflow, persistent session use, and a structured multi-pane interface. It implements the 
+            XMPP protocol natively — no external protocol libraries — and includes end-to-end encryption via OMEMO.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h2>The Problem</h2>
+          <p>
+            Most terminal chat clients are either thin wrappers around protocol libraries with minimal UI, or 
+            over-engineered applications that lose the speed advantage of working in the terminal. There is a gap 
+            for a client that treats the terminal as a first-class interface — fast, keyboard-driven, and structured 
+            — while still handling modern protocol requirements like encryption and multi-device synchronisation.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h2>The Approach</h2>
+          <p>
+            I wanted to explore how far a modern terminal experience could be pushed using Common Lisp and 
+            ncurses, while keeping the system modular and maintainable. The design priorities were:
+          </p>
+          <ul class="case-study-list">
+            <li>Native protocol implementation for full control over connection behaviour</li>
+            <li>Widget-based UI architecture for composable, testable interface components</li>
+            <li>Event-driven core with a thread-safe queue separating network I/O from rendering</li>
+            <li>Clean separation between protocol, domain, and presentation layers</li>
+          </ul>
+        </div>
+
+        <div class="case-study-section">
+          <h2>The Build</h2>
+          <div class="build-details">
+            <div class="build-item">
+              <h4>Language</h4>
+              <p>Common Lisp (SBCL)</p>
+            </div>
+            <div class="build-item">
+              <h4>Protocol</h4>
+              <p>Native XMPP with STARTTLS, SASL, and 10+ XEP extensions</p>
+            </div>
+            <div class="build-item">
+              <h4>Encryption</h4>
+              <p>OMEMO (XEP-0384) end-to-end encryption via Ironclad</p>
+            </div>
+            <div class="build-item">
+              <h4>UI Layer</h4>
+              <p>Widget-based TUI on croatoan (ncurses bindings)</p>
+            </div>
+            <div class="build-item">
+              <h4>Architecture</h4>
+              <p>Event-driven with CLOS classes, thread-safe message queue</p>
+            </div>
+            <div class="build-item">
+              <h4>Concurrency</h4>
+              <p>Bordeaux-Threads for network I/O and reconnection</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-section">
+          <h2>Key Features</h2>
+          <div class="features-grid case-study-features">
+            <div class="feature-card">
+              <h3>Widget-Based Terminal Interface</h3>
+              <p>Roster pane, buffer bar, split chat panes, status bar, and input line — each a composable widget with its own rendering and key handling.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Native XMPP Protocol</h3>
+              <p>Full protocol implementation with no external XMPP library. Handles STARTTLS, SASL authentication, presence, MUC, MAM history, carbons, and more.</p>
+            </div>
+            <div class="feature-card">
+              <h3>End-to-End Encryption</h3>
+              <p>OMEMO encryption with automatic key management. Messages are encrypted device-to-device with no server-side access to content.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Keyboard-Driven Workflow</h3>
+              <p>Every action is reachable from the keyboard. Split panes, buffer switching, nick completion, emoji picker — all without leaving the terminal.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Extensible Architecture</h3>
+              <p>Clean separation of concerns: XMPP engine, event queue, command dispatch, widget rendering. New features slot into the existing architecture cleanly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-section">
+          <h2>Architecture</h2>
+          <pre class="code-block"><code><span class="comment">;;; CLabber module structure</span>
+<span class="keyword">src/</span>
+  <span class="symbol">core/</span>
+    <span class="function">classes.lisp</span>      <span class="comment">; CLOS domain classes</span>
+    <span class="function">queue.lisp</span>       <span class="comment">; Thread-safe event queue</span>
+    <span class="function">events.lisp</span>      <span class="comment">; Event classes + handlers</span>
+    <span class="function">commands.lisp</span>    <span class="comment">; Command dispatch</span>
+  <span class="symbol">xmpp/</span>
+    <span class="function">engine.lisp</span>      <span class="comment">; Connection management</span>
+    <span class="function">handlers.lisp</span>    <span class="comment">; Stanza → event mapping</span>
+    <span class="function">reconnect.lisp</span>   <span class="comment">; Reconnection policy</span>
+  <span class="symbol">ui/</span>
+    <span class="function">theme.lisp</span>       <span class="comment">; Theming system</span>
+    <span class="function">layout.lisp</span>      <span class="comment">; Frame computation</span>
+    <span class="function">widgets/</span>         <span class="comment">; Roster, chat, input, status</span>
+  <span class="symbol">crypto/</span>
+    <span class="function">omemo.lisp</span>       <span class="comment">; OMEMO encryption</span></code></pre>
+        </div>
+
+        <div class="case-study-section">
+          <h2>Design Notes</h2>
+          <div class="design-notes">
+            <div class="reason">
+              <h4>Why native XMPP?</h4>
+              <p>Existing Common Lisp XMPP libraries were incomplete or unmaintained. Writing the protocol layer from scratch gave full control over connection lifecycle, error handling, and extension support — and it became one of the most instructive parts of the project.</p>
+            </div>
+            <div class="reason">
+              <h4>Why event-driven?</h4>
+              <p>Separating network stanza handling from UI rendering via a thread-safe event queue keeps the interface responsive during reconnection, history fetching, and encryption negotiation. The UI thread only processes rendered events, never raw XML.</p>
+            </div>
+            <div class="reason">
+              <h4>Why widgets?</h4>
+              <p>Each UI component — roster, chat, buffer bar, input — is a self-contained widget with its own draw and key-handling methods. This makes it straightforward to add new panes, change layouts, or swap themes without touching unrelated code.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-section">
+          <h2>What This Project Demonstrates</h2>
+          <ul class="case-study-list demonstrates-list">
+            <li>Protocol-aware client design with native network implementation</li>
+            <li>Interactive terminal UI architecture with composable widgets</li>
+            <li>Cryptographic integration (OMEMO end-to-end encryption)</li>
+            <li>Application architecture in Common Lisp using CLOS and threads</li>
+            <li>Real-world software complexity — managing state, connections, and user interaction simultaneously</li>
+          </ul>
+        </div>
+
+        <div class="case-study-section case-study-source">
+          <h2>Source</h2>
+          <a href="https://github.com/parenworks/clabber" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+      </section>
+
+      <section class="cta-section">
+        <h2>Interested in This Kind of Work?</h2>
+        <p>I build technically interesting software with real-world purpose.</p>
+        <div class="hero-cta">
+          <a href="/portfolio" class="btn btn-secondary">Back to Portfolio</a>
+          <a href="/contact" class="btn btn-primary">Get in Touch</a>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <div class="footer-container">
+        <div class="footer-brand">
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
+          <p>Innovative Common Lisp Solutions</p>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-copy">
+          <p>&copy; 2026 Paren.Works. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="../static/parenworks.js" @src="/static/parenworks/parenworks.js"></script>
+  </body>
+</html>

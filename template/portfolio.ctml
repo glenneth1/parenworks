@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Paren.Works</title>
+    <meta name="description" content="Selected projects from Paren.Works — terminal clients, web applications, and Common Lisp systems" />
+    <link rel="icon" type="image/svg+xml" href="../static/favicon.svg" @href="/static/parenworks/favicon.svg" />
+    <link rel="stylesheet" type="text/css" href="../static/parenworks.css" @href="/static/parenworks/parenworks.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="logo">
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/portfolio" class="active">Portfolio</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <main>
+      <section class="page-header">
+        <h1>Portfolio</h1>
+        <p class="page-subtitle">Selected projects — from terminal interfaces to business systems</p>
+      </section>
+
+      <section class="portfolio-content">
+        <div class="portfolio-grid">
+
+          <a href="/portfolio/clabber" class="portfolio-card">
+            <div class="portfolio-card-header">
+              <span class="portfolio-icon">⌨</span>
+              <span class="portfolio-tag">Terminal Client</span>
+            </div>
+            <h2>CLabber</h2>
+            <p class="portfolio-tagline">A Common Lisp Terminal Chat Client</p>
+            <p class="portfolio-summary">
+              A modular terminal messaging client built in Common Lisp, featuring native XMPP protocol handling, 
+              end-to-end encryption, and a widget-based multi-pane interface designed around fast keyboard workflows.
+            </p>
+            <div class="portfolio-tech">
+              <span>Common Lisp</span>
+              <span>XMPP</span>
+              <span>OMEMO</span>
+              <span>ncurses</span>
+            </div>
+            <span class="portfolio-link">View case study →</span>
+          </a>
+
+          <a href="/portfolio/workbench" class="portfolio-card">
+            <div class="portfolio-card-header">
+              <span class="portfolio-icon">⚙</span>
+              <span class="portfolio-tag">Web Application</span>
+            </div>
+            <h2>Workbench</h2>
+            <p class="portfolio-tagline">A Lightweight Operations System for Small Teams</p>
+            <p class="portfolio-summary">
+              A browser-based application for tracking clients, projects, tasks, and working notes in one place. 
+              Built for freelancers and small teams who need a clear, fast, self-hosted operations tool.
+            </p>
+            <div class="portfolio-tech">
+              <span>Common Lisp</span>
+              <span>Hunchentoot</span>
+              <span>SQLite</span>
+              <span>CL-WHO</span>
+            </div>
+            <span class="portfolio-link">View case study →</span>
+          </a>
+
+        </div>
+      </section>
+
+      <section class="portfolio-statement">
+        <div class="portfolio-statement-inner">
+          <pre class="code-block"><code><span class="comment">;;; The portfolio in a nutshell</span>
+<span class="keyword">(defun</span> <span class="function">what-i-build</span> ()
+  <span class="string">"Technical depth and commercial usefulness."</span>
+  <span class="keyword">(values</span>
+    <span class="symbol">:terminal-interfaces</span>
+    <span class="symbol">:protocol-clients</span>
+    <span class="symbol">:web-applications</span>
+    <span class="symbol">:business-systems</span><span class="keyword">))</span></code></pre>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <h2>Have a Project in Mind?</h2>
+        <p>I build systems that are clear, fast, and built to last.</p>
+        <a href="/contact" class="btn btn-primary">Start a Conversation</a>
+      </section>
+    </main>
+    
+    <footer>
+      <div class="footer-container">
+        <div class="footer-brand">
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
+          <p>Innovative Common Lisp Solutions</p>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-copy">
+          <p>&copy; 2026 Paren.Works. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="../static/parenworks.js" @src="/static/parenworks/parenworks.js"></script>
+  </body>
+</html>

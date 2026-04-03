@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workbench — A Lightweight Operations System - Paren.Works</title>
+    <meta name="description" content="Workbench is a browser-based operations system for tracking clients, projects, tasks, and notes — built in Common Lisp for small teams." />
+    <link rel="icon" type="image/svg+xml" href="../static/favicon.svg" @href="/static/parenworks/favicon.svg" />
+    <link rel="stylesheet" type="text/css" href="../static/parenworks.css" @href="/static/parenworks/parenworks.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="logo">
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/portfolio" class="active">Portfolio</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <main>
+      <section class="case-study-header">
+        <a href="/portfolio" class="back-link">← Back to Portfolio</a>
+        <div class="case-study-title">
+          <span class="portfolio-tag">Web Application</span>
+          <h1>Workbench</h1>
+          <p class="case-study-tagline">A lightweight internal operations system for small teams</p>
+        </div>
+      </section>
+
+      <section class="case-study-content">
+
+        <div class="case-study-section">
+          <h2>Overview</h2>
+          <p>
+            Workbench is a small web application for tracking clients, projects, status updates, and working 
+            notes in one place. It is designed for freelancers and small teams who need a focused internal system 
+            that is clear, fast, and easy to maintain — without the overhead of a large enterprise platform.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h2>The Problem</h2>
+          <p>
+            Many small teams and independent consultancies do not need a full CRM, ERP, or project management 
+            platform. What they need is a simple internal system that tracks the things that matter: who are the 
+            clients, what are the active projects, what needs to happen next, and what has been discussed. Most 
+            available tools are either too complex, too expensive, or too dependent on third-party infrastructure.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h2>The Approach</h2>
+          <p>
+            Workbench is intentionally small. The goal was to build a self-hosted, single-binary web application 
+            that covers the essential operational workflows without scope creep. Design priorities:
+          </p>
+          <ul class="case-study-list">
+            <li>Minimal, focused feature set — no feature bloat</li>
+            <li>Fast page loads with server-rendered HTML</li>
+            <li>Self-contained deployment with SQLite storage</li>
+            <li>Clean information hierarchy on every screen</li>
+          </ul>
+        </div>
+
+        <div class="case-study-section">
+          <h2>The Build</h2>
+          <div class="build-details">
+            <div class="build-item">
+              <h4>Language</h4>
+              <p>Common Lisp (SBCL)</p>
+            </div>
+            <div class="build-item">
+              <h4>Web Server</h4>
+              <p>Hunchentoot</p>
+            </div>
+            <div class="build-item">
+              <h4>Database</h4>
+              <p>SQLite via cl-dbi</p>
+            </div>
+            <div class="build-item">
+              <h4>HTML</h4>
+              <p>CL-WHO (server-rendered)</p>
+            </div>
+            <div class="build-item">
+              <h4>CSS</h4>
+              <p>LASS (Lisp-derived stylesheets)</p>
+            </div>
+            <div class="build-item">
+              <h4>JavaScript</h4>
+              <p>Parenscript (Lisp-to-JS compiler)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-section">
+          <h2>Key Features</h2>
+          <div class="features-grid case-study-features">
+            <div class="feature-card">
+              <h3>Dashboard Overview</h3>
+              <p>At-a-glance view of active projects, recent tasks, and current status across all clients. Everything important on one screen.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Client &amp; Project Management</h3>
+              <p>Full CRUD workflows for clients and projects with status tracking, detail pages, and relationship linking.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Task Tracking</h3>
+              <p>Create, complete, and reopen tasks within projects. Simple status model that stays out of the way.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Project Notes &amp; Activity</h3>
+              <p>Append-only dated notes for each project, plus an automatic activity timeline that tracks all changes.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Authentication</h3>
+              <p>Session-based login with secure password hashing via Ironclad. Simple role model suitable for small teams.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-section">
+          <h2>Architecture</h2>
+          <pre class="code-block"><code><span class="comment">;;; Workbench — layered architecture</span>
+<span class="keyword">src/</span>
+  <span class="symbol">domain/</span>
+    <span class="function">entity.lisp</span>      <span class="comment">; Base CLOS entity class</span>
+    <span class="function">client.lisp</span>      <span class="comment">; Client model</span>
+    <span class="function">project.lisp</span>     <span class="comment">; Project model</span>
+    <span class="function">task.lisp</span>        <span class="comment">; Task model</span>
+    <span class="function">note.lisp</span>        <span class="comment">; Note model</span>
+    <span class="function">activity.lisp</span>    <span class="comment">; Activity timeline</span>
+  <span class="symbol">repository/</span>
+    <span class="function">db.lisp</span>          <span class="comment">; SQLite connection + schema</span>
+    <span class="function">*-repo.lisp</span>      <span class="comment">; Per-entity data access</span>
+  <span class="symbol">service/</span>
+    <span class="function">auth.lisp</span>        <span class="comment">; Authentication workflows</span>
+    <span class="function">dashboard.lisp</span>   <span class="comment">; Dashboard aggregation</span>
+  <span class="symbol">web/</span>
+    <span class="function">routes.lisp</span>      <span class="comment">; URL routing</span>
+    <span class="function">views.lisp</span>       <span class="comment">; CL-WHO page templates</span>
+    <span class="function">styles.lisp</span>      <span class="comment">; LASS stylesheets</span></code></pre>
+        </div>
+
+        <div class="case-study-section">
+          <h2>Design Notes</h2>
+          <div class="design-notes">
+            <div class="reason">
+              <h4>Why server-rendered HTML?</h4>
+              <p>For an internal operations tool, server-rendered pages are faster to build, easier to maintain, and perform well without a JavaScript framework. CL-WHO generates HTML directly from Lisp — no template files, no build step.</p>
+            </div>
+            <div class="reason">
+              <h4>Why SQLite?</h4>
+              <p>A single-file database simplifies deployment and backup. For a small-team operations tool, SQLite provides more than enough performance and eliminates the need for a separate database server.</p>
+            </div>
+            <div class="reason">
+              <h4>Why keep it small?</h4>
+              <p>The temptation with business tools is to keep adding features. Workbench resists this deliberately. A focused tool that does five things well is more useful than a platform that does fifty things poorly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-section">
+          <h2>What This Project Demonstrates</h2>
+          <ul class="case-study-list demonstrates-list">
+            <li>Browser-based application development with server-rendered HTML</li>
+            <li>CRUD workflows with clean information design</li>
+            <li>Layered architecture with domain, repository, and service layers</li>
+            <li>Authentication and session management</li>
+            <li>Translation of real operational needs into a usable web tool</li>
+          </ul>
+        </div>
+
+        <div class="case-study-section case-study-source">
+          <h2>Live Demo &amp; Source</h2>
+          <div class="source-links">
+            <a href="https://workbench.paren.works" class="btn btn-primary" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="https://github.com/parenworks/workbench" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="cta-section">
+        <h2>Need Something Like This?</h2>
+        <p>I build focused, practical systems for real business needs.</p>
+        <div class="hero-cta">
+          <a href="/portfolio" class="btn btn-secondary">Back to Portfolio</a>
+          <a href="/contact" class="btn btn-primary">Get in Touch</a>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <div class="footer-container">
+        <div class="footer-brand">
+          <span class="paren">(</span>Paren.Works<span class="paren">)</span>
+          <p>Innovative Common Lisp Solutions</p>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-copy">
+          <p>&copy; 2026 Paren.Works. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="../static/parenworks.js" @src="/static/parenworks/parenworks.js"></script>
+  </body>
+</html>

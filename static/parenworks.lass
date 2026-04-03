@@ -640,6 +640,285 @@
  (.features-grid
   :grid-template-columns 1fr))
 
+;;; Portfolio Landing Page
+(.portfolio-content
+ :max-width 1200px
+ :margin "0 auto"
+ :padding 2rem)
+
+(.portfolio-grid
+ :display grid
+ :grid-template-columns "repeat(auto-fit, minmax(400px, 1fr))"
+ :gap 2rem)
+
+(.portfolio-card
+ :display block
+ :background "var(--color-bg-card)"
+ :border "1px solid var(--color-border)"
+ :border-radius "var(--radius-lg)"
+ :padding 2rem
+ :text-decoration none
+ :color "var(--color-text)"
+ :transition "all 0.3s ease")
+
+(".portfolio-card:hover"
+ :border-color "var(--color-primary)"
+ :transform "translateY(-4px)"
+ :box-shadow "var(--shadow-lg)"
+ :color "var(--color-text)")
+
+(.portfolio-card-header
+ :display flex
+ :align-items center
+ :justify-content space-between
+ :margin-bottom 1rem)
+
+(.portfolio-icon
+ :font-size 1.75rem)
+
+(.portfolio-tag
+ :font-family "var(--font-mono)"
+ :font-size 0.8rem
+ :color "var(--color-primary-light)"
+ :background "rgba(139, 92, 246, 0.1)"
+ :padding "0.25rem 0.75rem"
+ :border-radius "var(--radius)"
+ :border "1px solid rgba(139, 92, 246, 0.2)")
+
+(".portfolio-card h2"
+ :font-size 1.75rem
+ :margin-bottom 0.25rem)
+
+(.portfolio-tagline
+ :font-family "var(--font-mono)"
+ :color "var(--color-text-muted)"
+ :font-size 0.9rem
+ :margin-bottom 1rem)
+
+(.portfolio-summary
+ :color "var(--color-text-muted)"
+ :font-size 0.95rem
+ :line-height 1.7
+ :margin-bottom 1.5rem)
+
+(.portfolio-tech
+ :display flex
+ :flex-wrap wrap
+ :gap 0.5rem
+ :margin-bottom 1.5rem)
+
+(".portfolio-tech span"
+ :font-family "var(--font-mono)"
+ :font-size 0.8rem
+ :color "var(--color-accent)"
+ :background "rgba(34, 211, 238, 0.1)"
+ :padding "0.2rem 0.6rem"
+ :border-radius "var(--radius)"
+ :border "1px solid rgba(34, 211, 238, 0.15)")
+
+(.portfolio-link
+ :font-weight 600
+ :color "var(--color-primary-light)"
+ :font-size 0.95rem)
+
+(".portfolio-card:hover .portfolio-link"
+ :color "var(--color-accent)")
+
+;;; Portfolio Statement Section
+(.portfolio-statement
+ :background "var(--color-bg-secondary)"
+ :padding "4rem 2rem")
+
+(.portfolio-statement-inner
+ :max-width 600px
+ :margin "0 auto")
+
+;;; Homepage Portfolio Preview
+(.portfolio-preview
+ :padding "6rem 2rem"
+ :background "linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 50%, var(--color-bg) 100%)")
+
+(".portfolio-preview h2"
+ :text-align center
+ :margin-bottom 3rem)
+
+(.portfolio-preview-grid
+ :display grid
+ :grid-template-columns "repeat(auto-fit, minmax(350px, 1fr))"
+ :gap 2rem
+ :max-width 1000px
+ :margin "0 auto")
+
+(.portfolio-preview-card
+ :display block
+ :background "var(--color-bg-card)"
+ :border "1px solid var(--color-border)"
+ :border-radius "var(--radius-lg)"
+ :padding 2rem
+ :text-decoration none
+ :color "var(--color-text)"
+ :transition "all 0.3s ease")
+
+(".portfolio-preview-card:hover"
+ :border-color "var(--color-primary)"
+ :transform "translateY(-4px)"
+ :box-shadow "var(--shadow-lg)"
+ :color "var(--color-text)")
+
+(".portfolio-preview-card h3"
+ :font-size 1.25rem
+ :margin-bottom 0.75rem
+ :color "var(--color-text)")
+
+(".portfolio-preview-card p"
+ :color "var(--color-text-muted)"
+ :font-size 0.95rem
+ :margin-bottom 1rem)
+
+(.portfolio-preview-cta
+ :text-align center
+ :margin-top 2.5rem)
+
+;;; Case Study Pages
+(.case-study-header
+ :padding "3rem 2rem 2rem"
+ :max-width 900px
+ :margin "0 auto")
+
+(.back-link
+ :display inline-block
+ :color "var(--color-text-muted)"
+ :font-size 0.9rem
+ :margin-bottom 2rem
+ :transition "color 0.2s ease")
+
+(".back-link:hover"
+ :color "var(--color-primary-light)")
+
+(.case-study-title
+ :text-align left)
+
+(".case-study-title h1"
+ :font-size 3rem
+ :margin-bottom 0.5rem)
+
+(.case-study-tagline
+ :font-size 1.25rem
+ :color "var(--color-text-muted)"
+ :margin-bottom 0)
+
+(.case-study-content
+ :max-width 900px
+ :margin "0 auto"
+ :padding "0 2rem 2rem")
+
+(.case-study-section
+ :margin-bottom 3rem)
+
+(".case-study-section h2"
+ :color "var(--color-primary-light)"
+ :margin-bottom 1.5rem
+ :font-size 1.5rem)
+
+(.case-study-list
+ :list-style none
+ :padding 0)
+
+(".case-study-list li"
+ :padding "0.5rem 0 0.5rem 1.5rem"
+ :position relative
+ :color "var(--color-text-muted)")
+
+(".case-study-list li::before"
+ :content "'→'"
+ :position absolute
+ :left 0
+ :color "var(--color-primary)")
+
+(.demonstrates-list
+ :background "var(--color-bg-card)"
+ :border "1px solid var(--color-border)"
+ :border-radius "var(--radius-lg)"
+ :padding "1.5rem 1.5rem 1.5rem 1.5rem")
+
+(".demonstrates-list li"
+ :padding "0.75rem 0 0.75rem 1.5rem"
+ :border-bottom "1px solid var(--color-border)")
+
+(".demonstrates-list li:last-child"
+ :border-bottom none)
+
+;;; Build Details Grid
+(.build-details
+ :display grid
+ :grid-template-columns "repeat(auto-fit, minmax(200px, 1fr))"
+ :gap 1rem)
+
+(.build-item
+ :background "var(--color-bg-card)"
+ :border "1px solid var(--color-border)"
+ :border-radius "var(--radius)"
+ :padding 1.25rem)
+
+(".build-item h4"
+ :font-family "var(--font-mono)"
+ :font-size 0.85rem
+ :color "var(--color-accent)"
+ :text-transform uppercase
+ :letter-spacing 0.05em
+ :margin-bottom 0.5rem)
+
+(".build-item p"
+ :color "var(--color-text)"
+ :font-size 0.95rem
+ :margin-bottom 0)
+
+;;; Case Study Features Grid
+(.case-study-features
+ :gap 1.5rem)
+
+(".case-study-features .feature-card"
+ :padding 1.5rem)
+
+(".case-study-features .feature-card h3"
+ :font-size 1.1rem)
+
+;;; Design Notes
+(.design-notes
+ :display grid
+ :gap 1.5rem)
+
+;;; Source Links
+(.case-study-source
+ :text-align left)
+
+(.source-links
+ :display flex
+ :gap 1rem
+ :flex-wrap wrap)
+
+;;; Portfolio Responsive
+("@media (max-width: 968px)"
+ (.portfolio-grid
+  :grid-template-columns 1fr)
+
+ (".case-study-title h1"
+  :font-size 2.25rem)
+
+ (.build-details
+  :grid-template-columns "repeat(auto-fit, minmax(150px, 1fr))"))
+
+("@media (max-width: 768px)"
+ (.portfolio-preview-grid
+  :grid-template-columns 1fr)
+
+ (.source-links
+  :flex-direction column)
+
+ (".source-links .btn"
+  :width 100%
+  :text-align center))
+
 ;;; Form status messages
 (.form-status
  :padding 1rem

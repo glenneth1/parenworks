@@ -21,6 +21,27 @@
 (define-page services-alt "parenworks/services" (:clip "services.ctml")
   (r-clip:process T))
 
+;;; Portfolio Page
+(define-page portfolio "/portfolio" (:clip "portfolio.ctml")
+  (r-clip:process T))
+
+(define-page portfolio-alt "parenworks/portfolio" (:clip "portfolio.ctml")
+  (r-clip:process T))
+
+;;; Portfolio - CLabber Case Study
+(define-page portfolio-clabber "/portfolio/clabber" (:clip "portfolio-clabber.ctml")
+  (r-clip:process T))
+
+(define-page portfolio-clabber-alt "parenworks/portfolio/clabber" (:clip "portfolio-clabber.ctml")
+  (r-clip:process T))
+
+;;; Portfolio - Workbench Case Study
+(define-page portfolio-workbench "/portfolio/workbench" (:clip "portfolio-workbench.ctml")
+  (r-clip:process T))
+
+(define-page portfolio-workbench-alt "parenworks/portfolio/workbench" (:clip "portfolio-workbench.ctml")
+  (r-clip:process T))
+
 ;;; Contact Page
 (define-page contact "/contact" (:clip "contact.ctml")
   (r-clip:process T))
@@ -50,7 +71,8 @@
 (define-route parenworks-domain :mapping (uri) ()
   ;; Always route to parenworks module when domains is empty or already parenworks
   (when (or (null (domains uri))
-            (equal '("systems" "parenworks") (domains uri)))
+            (equal '("systems" "parenworks") (domains uri))
+            (equal '("works" "paren") (domains uri)))
     (setf (domains uri) '("parenworks")))
   uri)
 
