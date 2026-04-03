@@ -892,6 +892,13 @@
 (.case-study-source
  :text-align left)
 
+(.demo-credentials
+ :margin-bottom 1.5rem)
+
+(".demo-credentials p"
+ :color "var(--color-text-muted)"
+ :margin-bottom 1rem)
+
 (.source-links
  :display flex
  :gap 1rem

@@ -45,13 +45,13 @@
             <p class="portfolio-tagline">A Common Lisp Terminal Chat Client</p>
             <p class="portfolio-summary">
               A modular terminal messaging client built in Common Lisp, featuring native XMPP protocol handling, 
-              end-to-end encryption, and a widget-based multi-pane interface designed around fast keyboard workflows.
+              end-to-end encryption, and a pure ANSI widget-based multi-pane interface designed around fast keyboard workflows.
             </p>
             <div class="portfolio-tech">
               <span>Common Lisp</span>
               <span>XMPP</span>
               <span>OMEMO</span>
-              <span>ncurses</span>
+              <span>Pure ANSI</span>
             </div>
             <span class="portfolio-link">View case study →</span>
           </a>

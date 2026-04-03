@@ -182,6 +182,19 @@
 
         <div class="case-study-section case-study-source">
           <h2>Live Demo &amp; Source</h2>
+          <div class="demo-credentials">
+            <p>Log in to the live demo and explore:</p>
+            <div class="build-details">
+              <div class="build-item">
+                <h4>Email</h4>
+                <p>demo@workbench.local</p>
+              </div>
+              <div class="build-item">
+                <h4>Password</h4>
+                <p>demo</p>
+              </div>
+            </div>
+          </div>
           <div class="source-links">
             <a href="https://workbench.paren.works" class="btn btn-primary" target="_blank" rel="noopener">Live Demo →</a>
             <a href="https://github.com/parenworks/workbench" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub →</a>

@@ -44,7 +44,8 @@
           <p>
             CLabber is a terminal-based XMPP messaging client written in Common Lisp, designed around a fast 
             keyboard workflow, persistent session use, and a structured multi-pane interface. It implements the 
-            XMPP protocol natively — no external protocol libraries — and includes end-to-end encryption via OMEMO.
+            XMPP protocol natively — no external protocol libraries — renders its UI using pure ANSI escape 
+            sequences with no ncurses dependency, and includes end-to-end encryption via OMEMO.
           </p>
         </div>
 
@@ -62,7 +63,7 @@
           <h2>The Approach</h2>
           <p>
             I wanted to explore how far a modern terminal experience could be pushed using Common Lisp and 
-            ncurses, while keeping the system modular and maintainable. The design priorities were:
+            pure ANSI terminal control, while keeping the system modular and maintainable. The design priorities were:
           </p>
           <ul class="case-study-list">
             <li>Native protocol implementation for full control over connection behaviour</li>
@@ -89,7 +90,7 @@
             </div>
             <div class="build-item">
               <h4>UI Layer</h4>
-              <p>Widget-based TUI on croatoan (ncurses bindings)</p>
+              <p>Pure ANSI terminal rendering via charmed (no ncurses)</p>
             </div>
             <div class="build-item">
               <h4>Architecture</h4>
@@ -106,8 +107,8 @@
           <h2>Key Features</h2>
           <div class="features-grid case-study-features">
             <div class="feature-card">
-              <h3>Widget-Based Terminal Interface</h3>
-              <p>Roster pane, buffer bar, split chat panes, status bar, and input line — each a composable widget with its own rendering and key handling.</p>
+              <h3>Pure ANSI Terminal Interface</h3>
+              <p>Roster pane, buffer bar, split chat panes, status bar, and input line — each a composable widget rendered with direct ANSI escape sequences. No ncurses dependency, with mouse text selection and clickable URLs.</p>
             </div>
             <div class="feature-card">
               <h3>Native XMPP Protocol</h3>
@@ -130,23 +131,26 @@
 
         <div class="case-study-section">
           <h2>Architecture</h2>
-          <pre class="code-block"><code><span class="comment">;;; CLabber module structure</span>
+          <pre class="code-block"><code><span class="comment">;;; CLabber module structure (charmed branch)</span>
 <span class="keyword">src/</span>
-  <span class="symbol">core/</span>
-    <span class="function">classes.lisp</span>      <span class="comment">; CLOS domain classes</span>
-    <span class="function">queue.lisp</span>       <span class="comment">; Thread-safe event queue</span>
-    <span class="function">events.lisp</span>      <span class="comment">; Event classes + handlers</span>
-    <span class="function">commands.lisp</span>    <span class="comment">; Command dispatch</span>
+  <span class="function">packages.lisp</span>    <span class="comment">; Package definitions</span>
+  <span class="function">config.lisp</span>      <span class="comment">; Account &amp; app configuration</span>
+  <span class="function">model.lisp</span>       <span class="comment">; CLOS domain classes (buffer, contact, message)</span>
+  <span class="function">theme.lisp</span>       <span class="comment">; Theming system (Tokyo Night default)</span>
+  <span class="function">widgets.lisp</span>     <span class="comment">; Panel widgets — pure ANSI via charmed</span>
+  <span class="function">layout.lisp</span>      <span class="comment">; Frame computation &amp; split panes</span>
+  <span class="function">emoji.lisp</span>       <span class="comment">; Emoji shortcode picker</span>
+  <span class="function">app.lisp</span>         <span class="comment">; Event loop &amp; command dispatch</span>
+  <span class="function">main.lisp</span>        <span class="comment">; Entry point</span>
   <span class="symbol">xmpp/</span>
-    <span class="function">engine.lisp</span>      <span class="comment">; Connection management</span>
-    <span class="function">handlers.lisp</span>    <span class="comment">; Stanza → event mapping</span>
-    <span class="function">reconnect.lisp</span>   <span class="comment">; Reconnection policy</span>
-  <span class="symbol">ui/</span>
-    <span class="function">theme.lisp</span>       <span class="comment">; Theming system</span>
-    <span class="function">layout.lisp</span>      <span class="comment">; Frame computation</span>
-    <span class="function">widgets/</span>         <span class="comment">; Roster, chat, input, status</span>
+    <span class="function">xml.lisp</span>         <span class="comment">; XML parser &amp; serialiser</span>
+    <span class="function">stream.lisp</span>      <span class="comment">; XMPP stream management</span>
+    <span class="function">sasl.lisp</span>        <span class="comment">; SASL authentication</span>
+    <span class="function">stanza.lisp</span>      <span class="comment">; Stanza types &amp; parsing</span>
+    <span class="function">connection.lisp</span>  <span class="comment">; Connection lifecycle</span>
   <span class="symbol">crypto/</span>
-    <span class="function">omemo.lisp</span>       <span class="comment">; OMEMO encryption</span></code></pre>
+    <span class="function">signal-ffi.lisp</span>  <span class="comment">; Signal protocol FFI</span>
+    <span class="function">omemo.lisp</span>       <span class="comment">; OMEMO encryption layer</span></code></pre>
         </div>
 
         <div class="case-study-section">
@@ -161,8 +165,8 @@
               <p>Separating network stanza handling from UI rendering via a thread-safe event queue keeps the interface responsive during reconnection, history fetching, and encryption negotiation. The UI thread only processes rendered events, never raw XML.</p>
             </div>
             <div class="reason">
-              <h4>Why widgets?</h4>
-              <p>Each UI component — roster, chat, buffer bar, input — is a self-contained widget with its own draw and key-handling methods. This makes it straightforward to add new panes, change layouts, or swap themes without touching unrelated code.</p>
+              <h4>Why pure ANSI instead of ncurses?</h4>
+              <p>Removing the ncurses dependency simplifies the build, eliminates C library compatibility issues, and gives full control over rendering. The charmed library provides direct ANSI escape sequence output with synchronized updates, mouse text selection, and clickable URL detection — features that are harder to achieve through ncurses bindings.</p>
             </div>
           </div>
         </div>
@@ -171,7 +175,7 @@
           <h2>What This Project Demonstrates</h2>
           <ul class="case-study-list demonstrates-list">
             <li>Protocol-aware client design with native network implementation</li>
-            <li>Interactive terminal UI architecture with composable widgets</li>
+            <li>Pure ANSI terminal UI architecture with composable widgets (no ncurses)</li>
             <li>Cryptographic integration (OMEMO end-to-end encryption)</li>
             <li>Application architecture in Common Lisp using CLOS and threads</li>
             <li>Real-world software complexity — managing state, connections, and user interaction simultaneously</li>

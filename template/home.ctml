@@ -87,7 +87,7 @@
         <div class="portfolio-preview-grid">
           <a href="/portfolio/clabber" class="portfolio-preview-card">
             <h3>CLabber</h3>
-            <p>A modular terminal messaging client in Common Lisp, built around fast keyboard workflows, native XMPP protocol handling, and end-to-end encryption.</p>
+            <p>A modular terminal messaging client in Common Lisp with a pure ANSI interface, native XMPP protocol handling, and end-to-end encryption.</p>
             <span class="portfolio-link">View project →</span>
           </a>
           <a href="/portfolio/workbench" class="portfolio-preview-card">
