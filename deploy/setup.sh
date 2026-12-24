@@ -14,9 +14,10 @@ install -d -m 750 -g paren-site /etc/paren-site
 if [ ! -f /etc/paren-site/smtp ] && [ -f /opt/parenworks/secrets/smtp-credentials ]; then
   install -m 640 -g paren-site /opt/parenworks/secrets/smtp-credentials /etc/paren-site/smtp
 fi
-# The project sites already hold every library except cl-smtp.
+# The project sites already hold every library except cl-smtp and what it needs.
 [ -d /opt/kairos-site/deps ] && cp -rn /opt/kairos-site/deps/. /opt/paren-site/deps/
 cp -rn /root/quicklisp/dists/quicklisp/software/cl-smtp-* /opt/paren-site/deps/
+cp -rn /root/quicklisp/dists/quicklisp/software/frugal-uuid-* /opt/paren-site/deps/
 chown -R root:root /opt/paren-site/deps
 chmod -R a+rX /opt/paren-site/deps
 systemctl daemon-reload
