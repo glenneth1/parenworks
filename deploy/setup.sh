@@ -17,7 +17,7 @@ fi
 # The project sites already hold every library except cl-smtp and what it needs.
 [ -d /opt/kairos-site/deps ] && cp -rn /opt/kairos-site/deps/. /opt/paren-site/deps/
 cp -rn /root/quicklisp/dists/quicklisp/software/cl-smtp-* /opt/paren-site/deps/
-cp -rn /root/quicklisp/dists/quicklisp/software/frugal-uuid-* /opt/paren-site/deps/
+cp -rn /root/quicklisp/dists/quicklisp/software/{cl-frugal-uuid,cl-trivial-clock}-20260101-git /opt/paren-site/deps/
 chown -R root:root /opt/paren-site/deps
 chmod -R a+rX /opt/paren-site/deps
 systemctl daemon-reload
