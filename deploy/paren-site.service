@@ -1,0 +1,34 @@
+[Unit]
+Description=Paren.Works website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=paren-site
+Group=paren-site
+WorkingDirectory=/opt/paren-site/current
+ExecStart=/opt/paren-site/current/server
+Environment=PORT=5312 PAREN_SITE_DATA=/var/lib/paren-site/ PAREN_SMTP_FILE=/etc/paren-site/smtp
+StateDirectory=paren-site
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=20s
+MemoryHigh=512M
+MemoryMax=768M
+CPUQuota=100%
+TasksMax=192
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

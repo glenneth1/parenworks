@@ -27,3 +27,15 @@ after 12 months. To erase one sooner, add its reference or email address as a li
 `forget.txt` in the same folder. It is done within a minute.
 
 Only `/demo` starts a session. Every other page works without cookies or JavaScript.
+
+## Deployment
+
+```sh
+deploy/setup.sh       # once for each server
+deploy/deploy.sh      # build, test beside the live site, then switch
+deploy/deploy.sh --rollback
+```
+
+The site runs on tfs.is as the unprivileged account `paren-site`, on port 5312 behind Caddy.
+`deploy/Caddyfile` holds its Caddy block. Enquiries are in `/var/lib/paren-site`, and the
+mailbox login is in `/etc/paren-site/smtp`.

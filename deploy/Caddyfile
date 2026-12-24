@@ -1,0 +1,19 @@
+paren.works, parenworks.systems {
+	respond /health 404
+	@compressible not path /sse
+	encode @compressible zstd gzip
+	request_body {
+		max_size 64KB
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+	reverse_proxy 127.0.0.1:5312 {
+		flush_interval -1
+		header_down Set-Cookie "(.*)" "$1; Secure"
+		header_down -Server
+	}
+}
+
+www.paren.works, www.parenworks.systems {
+	redir https://paren.works{uri} permanent
+}
