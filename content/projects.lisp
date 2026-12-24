@@ -1,0 +1,50 @@
+;; The projects on the site, in the order they are listed. SHOWN-ON may hold
+;; "home", "business", "software" and "open-source". Restart after editing.
+((:id "findfixprove" :name "FindFixProve" :kind "product" :category "Inspection and repair"
+  :status "In development" :licence "Commercial" :accent "lime"
+  :summary "Follows every electrical finding from inspection to repair and sign-off, across many sites."
+  :commercial "Experience with inspections, corrective action and teams spread over many sites, built into a product."
+  :page "/work/findfixprove" :image "findfixprove.webp"
+  :alt "FindFixProve work order list, with invented sites, teams and statuses"
+  :shown-on ("business"))
+ (:id "kairos" :name "Kairos" :kind "open source" :category "Database"
+  :status "Experimental" :licence "AGPL-3.0-or-later" :accent "gold"
+  :summary "An immutable database that can answer questions about any earlier moment, queried with Datalog."
+  :commercial "A database that remembers. Ask what a record said last March, and see exactly what changed since."
+  :repository "https://github.com/parenworks/kairos"
+  :documentation "https://github.com/parenworks/kairos/blob/main/docs/API.org"
+  :site "https://kairos.paren.works/" :page "/work/kairos" :image "kairos.webp"
+  :alt "Kairos home page, with a glowing ring and the words A database that remembers"
+  :shown-on ("home" "software" "open-source"))
+ (:id "fluxion" :name "Fluxion" :kind "open source" :category "Web framework"
+  :status "1.0 release candidate" :licence "MIT" :accent "mint"
+  :summary "Live, server-rendered web interfaces for Common Lisp, without writing JavaScript."
+  :commercial "Our own web framework. Screens update as the data changes, and this site runs on it."
+  :repository "https://github.com/parenworks/Fluxion"
+  :documentation "https://github.com/parenworks/Fluxion/blob/main/GUIDE.org"
+  :site "https://fluxion.paren.works/" :page "/work/fluxion" :image "fluxion.webp"
+  :alt "Fluxion home page, with a stack of glowing layers and the words Live interfaces in Common Lisp"
+  :shown-on ("home" "software" "open-source"))
+ (:id "sextant" :name "Sextant" :kind "open source" :category "Developer tools"
+  :status "Release 0.5.0" :licence "MIT" :accent "teal"
+  :summary "Language server and debugger for Common Lisp, for Emacs, Vim, Neovim and VS Code."
+  :repository "https://github.com/parenworks/sextant"
+  :documentation "https://github.com/parenworks/sextant/blob/main/docs/FIRST-SESSION.org"
+  :shown-on ("software" "open-source"))
+ (:id "clatter" :name "clatter.el" :kind "open source" :category "Communication"
+  :status "Release 0.9.0, on MELPA" :licence "MIT" :accent "teal"
+  :summary "IRCv3 client for Emacs, with several networks at once and no Emacs Lisp dependencies."
+  :repository "https://github.com/parenworks/clatter.el"
+  :documentation "https://github.com/parenworks/clatter.el/blob/main/GUIDE.org"
+  :shown-on ("software" "open-source"))
+ (:id "gilt" :name "Gilt" :kind "open source" :category "Developer tools"
+  :status "Release 0.19.0" :licence "MIT" :accent "teal"
+  :summary "Git in the terminal: staging, history, rebasing and conflicts from one keyboard-driven screen."
+  :repository "https://github.com/parenworks/gilt"
+  :documentation "https://github.com/parenworks/gilt/blob/main/GUIDE.md"
+  :shown-on ("software" "open-source"))
+ (:id "clabber" :name "CLabber" :kind "open source" :category "Communication"
+  :status "No formal release yet" :licence "Not yet stated" :accent "teal"
+  :summary "XMPP client for the terminal, with OMEMO encryption and its own protocol implementation."
+  :repository "https://github.com/parenworks/CLabber" :page "/work/clabber"
+  :shown-on ("software" "open-source")))

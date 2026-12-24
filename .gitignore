@@ -1,18 +1,5 @@
-# Compiled Lisp files
+/deps/
+/data/
+/server
 *.fasl
-*.fas
-*.lib
-*.lx64fsl
-
-# Editor backups
-*~
-\#*\#
-.#*
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Generated files (these are compiled from .lass and .paren)
-static/parenworks.css
-static/parenworks.js
+__pycache__/
