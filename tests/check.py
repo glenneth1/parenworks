@@ -53,6 +53,9 @@ for path in pages:
 check("titles and descriptions are unique", len(titles) == len(descriptions) == len(pages))
 
 directory = bodies.get("/projects", "")
+family = bodies.get("/projects/clatter", "")
+for repo in ("CLatter", "clatter-irc", "clatter-clim", "clatter.el"):
+    check(f"Clatter family links to {repo}", f'href="https://github.com/parenworks/{repo}"' in family)
 for slug in ("sextant", "rhizome", "hypomnema", "clatter"):
     path = "/projects/" + slug
     page = bodies.get(path, "")

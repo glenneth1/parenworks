@@ -323,17 +323,19 @@
   (:section (:h2 "One local notebook")
     (:p "Write in the desktop application, add a reference from the terminal or use the local web interface to plan the week. The notebook lives on your machine and needs no online account or subscription.")))
 
-(deftool "clatter" ("Clatter, IRC for Emacs | Paren.Works"
-                    "Connect Emacs to multiple IRC networks with clatter.el. Read channel history, follow conversations and reconnect through CLoak.")
-    "Clatter guide"
-  (:section (:h2 "IRC inside Emacs")
-    (:p "Clatter gives each channel and private conversation its own Emacs buffer. Switch between networks as you switch between files, search the conversation and use your usual editing commands to compose a reply.")
-    (:p "Try the " (:a :href "https://clatter.paren.works/#demo" "interactive Clatter demo") ". Leave a draft in a channel, switch to a private message and reconnect to catch up. The simulation runs in your browser without connecting to IRC."))
-  (:section (:h2 "Join a network")
-    (:p "With MELPA configured in Emacs 30.1 or later, use " (:code "M-x package-install") " and select " (:code "clatter") ". Run " (:code "M-x clatter-quick-connect") " to choose a server and nickname."))
-  (:section (:h2 "When you close Emacs")
-    (:p "Clatter can connect directly to IRC or through a bouncer. With " (:a :href "/work/cloak" "CLoak") ", the bouncer stays connected when you leave. Open Emacs again and Clatter shows the conversation you missed.")
-    (:a :class "more" :href "https://bouncer.paren.works/#demo" "Try the CLoak playback demo" (:raw (icon "external")))))
+(deftool "clatter" ("Clatter, IRC in Common Lisp and Emacs Lisp | Paren.Works"
+                    "Explore CLatter, the original Common Lisp terminal client, the clatter-irc library, clatter.el for Emacs and the experimental clatter-clim client.")
+    "Terminal guide"
+  (:section (:h2 "CLatter")
+    (:p "Glenn Thompson wrote " (:a :href "https://github.com/parenworks/CLatter" "CLatter") " in Common Lisp. The original client uses Croatoan and ncurses to put multiple IRC networks in one terminal. Switch between buffers with Ctrl-P and Ctrl-N, or split the display with Ctrl-W."))
+  (:section (:h2 "clatter-irc")
+    (:p "The protocol code from CLatter became " (:a :href "https://github.com/parenworks/clatter-irc" "clatter-irc") ", a Common Lisp library. Use it to parse IRCv3 messages, connect to a network or build a bot without bringing along the terminal interface."))
+  (:section (:h2 "clatter.el")
+    (:p (:a :href "https://github.com/parenworks/clatter.el" "clatter.el") " was written from scratch in Emacs Lisp. It gives each conversation its own buffer and does not depend on the Common Lisp library.")
+    (:p "Install " (:code "clatter") " from MELPA in Emacs 30.1 or later and run " (:code "M-x clatter-quick-connect") ". See the " (:a :href "https://github.com/parenworks/clatter.el/blob/main/GUIDE.org" "Emacs guide") " for multi-network setup.")
+    (:p "Compare " (:a :href (asset "images/clatter.webp") "the original Emacs screenshot") " with the same exchange replayed in the terminal above. Or try the " (:a :href "https://clatter.paren.works/#demo" "offline demo") " to see how " (:a :href "/work/cloak" "CLoak") " plays back messages while you catch up."))
+  (:section (:h2 "clatter-clim")
+    (:p (:a :href "https://github.com/parenworks/clatter-clim" "clatter-clim") " is an experimental McCLIM front end for clatter-irc. It treats nicknames and channels as objects you can act on. The first target is the native desktop, with terminal and browser support on the " (:a :href "https://github.com/parenworks/clatter-clim/blob/main/ROADMAP.org" "roadmap") ".")))
 
 ;;; ------------------------------------------------------------ work
 
@@ -414,7 +416,7 @@
   :challenge ((:p "A phone and a laptop can be hours apart in the same conversation. Replaying the entire backlog on both makes it hard to find what is new."))
   :approach ((:p "CLoak keeps a separate playback position for each client. Administrators can check which devices and networks are connected in a private, live console."))
   :solution ((:p "In the " (:a :href "https://bouncer.paren.works/#demo" "playback demo") ", disconnect a simulated client, queue messages and reconnect. Only the client goes offline. The demo uses invented messages."))
-  :outcome ((:p "We run CLoak ourselves. It works with IRC clients including " (:a :href "/projects/clatter" "Clatter for Emacs") "."))
+  :outcome ((:p "We run CLoak ourselves. It works with IRC clients including " (:a :href "/projects/clatter" "clatter.el for Emacs") "."))
   :technology ((:p "The bouncer is written in Common Lisp. " (:a :href "/work/fluxion" "Fluxion") " powers the console. An optional, separate " (:a :href "/work/kairos" "Kairos") " worker stores encrypted snapshots of recent messages, client positions and operational events. The MIT licence covers the bouncer; the worker uses AGPL-3.0-or-later."))
   :related ((:p (:a :href "/consultancy" "Technical consultancy") " for self-hosted services and live monitoring.")))
 
