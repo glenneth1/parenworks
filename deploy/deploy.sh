@@ -36,7 +36,7 @@ dest=$2
 exec 9>>"$base/deploy.lock"
 flock -n 9 || { echo "Another deployment is running." >&2; exit 1; }
 link() { ln -s "$1" "$base/.$2.$$"; mv -Tf "$base/.$2.$$" "$base/$2"; }
-as_site() { setpriv --reuid=paren-site --regid=paren-site --init-groups "$@"; }
+as_site=(setpriv --reuid=paren-site --regid=paren-site --init-groups)
 ready() {
   for _ in {1..60}; do
     if curl -fs --max-time 3 "http://127.0.0.1:$1/" | grep -q "real-world" &&
@@ -54,7 +54,7 @@ case $mode in
     chmod 755 "$dest"
     cd "$dest"
     install -d -o paren-site -g paren-site -m 700 "$base/build"
-    if ! as_site env HOME="$base/build" XDG_CACHE_HOME="$base/build/cache" QUICKLISP_SETUP=/nonexistent \
+    if ! "${as_site[@]}" env HOME="$base/build" XDG_CACHE_HOME="$base/build/cache" QUICKLISP_SETUP=/nonexistent \
         CL_SOURCE_REGISTRY="$dest/deps/Fluxion/:$dest/deps/kairos/:$base/deps//:" \
         PAREN_SITE_BUILD="$base/build/server.$$" ./serve > "$base/build.log" 2>&1; then
       grep -m 12 -Ei 'unhandled|not found|error:|missing' "$base/build.log" >&2 || true
@@ -71,10 +71,12 @@ test -x "$dest/server"
 cd "$dest"
 trial=$(mktemp -d)
 chown paren-site:paren-site "$trial"
-as_site env PORT=25312 PAREN_SITE_DATA="$trial/" ./server > "$trial.log" 2>&1 &
+# Launch setpriv directly so $! tracks the server, not a function subshell.
+"${as_site[@]}" env PORT=25312 PAREN_SITE_DATA="$trial/" ./server 9>&- > "$trial.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -rf "$trial" "$trial.log"' EXIT
 ready 25312 || { tail -20 "$trial.log" >&2; echo "The new release did not start." >&2; exit 1; }
+test "$(readlink "/proc/$pid/exe")" = "$dest/server" || { echo "Wrong trial process." >&2; exit 1; }
 echo "Tested $(basename "$dest")"
 if [[ $mode == --stage ]]; then link "$dest" staged; exit 0; fi
 
