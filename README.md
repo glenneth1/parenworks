@@ -28,6 +28,19 @@ after 12 months. To erase one sooner, add its reference or email address as a li
 
 Only `/demo` starts a session. Every other page works without cookies or JavaScript.
 
+## Project pages
+
+`/projects` groups the project register into `platforms` and `tools`.
+Set `:shown-on` in `content/projects.lisp` to choose where each entry appears.
+Use `home` for a homepage highlight, `software` for a short listing on `/work`,
+and `open-source` for the licence and repository index. Platforms also
+appear as illustrated case studies on `/work`.
+
+For a tool, set `:page` to `/projects/<id>`, include a public screenshot
+in `static/images/` and add a `deftool` entry in `src/pages.lisp`. The
+page and sitemap are rendered at startup. The screenshots come from the
+projects' public documentation; CLoak uses its synthetic demonstration.
+
 ## Deployment
 
 ```sh

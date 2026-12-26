@@ -27,7 +27,7 @@
 
 (defparameter *navigation*
   '(("Solutions" . "/solutions") ("Consultancy" . "/consultancy") ("Open Source" . "/open-source")
-    ("Our Work" . "/work") ("About" . "/about")))
+    ("Projects" . "/projects") ("Our Work" . "/work") ("About" . "/about")))
 
 (defun asset (path) (format nil "/static/~A?v=~A" path *version*))
 
@@ -65,8 +65,9 @@
         (:nav :aria-labelledby "f2" (:h2 :id "f2" "Company")
               (:a :href "/work" "Our work") (:a :href "/about" "About") (:a :href "/privacy" "Privacy") (:a :href "/terms" "Terms of use"))
         (:nav :aria-labelledby "f3" (:h2 :id "f3" "Community")
-              (:a :href "/open-source" "Open source") (:a :href "https://github.com/parenworks" "GitHub")
-              (:a :href "https://fluxion.paren.works/" "Fluxion") (:a :href "https://kairos.paren.works/" "Kairos")))
+              (:a :href "/projects" "Projects") (:a :href "/open-source" "Open source") (:a :href "https://github.com/parenworks" "GitHub")
+              (:a :href "https://fluxion.paren.works/" "Fluxion") (:a :href "https://kairos.paren.works/" "Kairos")
+              (:a :href "https://bouncer.paren.works/" "CLoak")))
       (:div :class "wrap legal"
         (:p "PAREN.WORKS LTD, trading as ParenWorks Systems. Registered in England and Wales, company number 17251713. "
             "Registered office: 2nd Floor College House, 17 King Edwards Road, Ruislip, London, HA4 7AE.")
@@ -138,16 +139,19 @@
 
 (defun bullets (items) (spinneret:with-html-string (:ul :class "ticks" (dolist (i items) (:li i)))))
 
+(defun project-picture (project)
+  (asset (format nil "images/~A" (getf project :image))))
+
 (defun project-image (project &key (eager nil))
   (spinneret:with-html-string
-    (:img :src (asset (format nil "images/~A" (getf project :image))) :alt (getf project :alt)
+    (:img :src (project-picture project) :alt (getf project :alt)
           :width "1440" :height "900" :loading (if eager "eager" "lazy"))))
 
 (defun tags (project)
   (spinneret:with-html-string
     (:p :class "tags" (:span :class "status" (getf project :status)) (:span (getf project :licence)))))
 
-(defun showcase (project)
+(defun showcase (project &key directory)
   "A project with its picture. It leads to the write-up here, and to the project's own website."
   (let ((page (getf project :page)) (site (getf project :site)))
     (spinneret:with-html-string
@@ -155,11 +159,12 @@
         (:a :class "shot" :href page :tabindex "-1" :aria-hidden "true" (:raw (project-image project)))
         (:div (:p :class "kind" (getf project :category))
               (:h3 (:a :href page (getf project :name)))
-              (:p (or (getf project :commercial) (getf project :summary)))
+              (:p (or (unless directory (getf project :commercial)) (getf project :summary)))
               (:raw (tags project))
               (:p :class "ways"
                 (:a :class "more" :href page (format nil "About ~A" (getf project :name)) (:raw (icon "arrow")))
-                (when site (:a :class "more" :href site (string-right-trim "/" (subseq site (length "https://"))) (:raw (icon "external"))))))))))
+                (when site (:a :class "more" :href site :aria-label (format nil "Visit the ~A website" (getf project :name))
+                               "Visit site" (:raw (icon "external"))))))))))
 
 (defun feature (project)
   "A project given the full width."

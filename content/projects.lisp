@@ -1,5 +1,6 @@
 ;; The projects on the site, in the order they are listed. SHOWN-ON may hold
-;; "home", "business", "software" and "open-source". Restart after editing.
+;; "home", "business", "software", "open-source" and the two /projects
+;; sections, "platforms" and "tools". Restart after editing.
 ((:id "findfixprove" :name "FindFixProve" :kind "product" :category "Inspection and repair"
   :status "In development" :licence "Commercial" :accent "lime"
   :summary "Follows every electrical finding from inspection to repair and sign-off, across many sites."
@@ -15,7 +16,7 @@
   :documentation "https://github.com/parenworks/kairos/blob/main/docs/API.org"
   :site "https://kairos.paren.works/" :page "/work/kairos" :image "kairos.webp"
   :alt "Kairos home page, with a glowing ring and the words A database that remembers"
-  :shown-on ("home" "software" "open-source"))
+  :shown-on ("home" "open-source" "platforms"))
  (:id "fluxion" :name "Fluxion" :kind "open source" :category "Web framework"
   :status "1.0 release candidate" :licence "MIT" :accent "mint"
   :summary "Live, server-rendered web interfaces for Common Lisp, without writing JavaScript."
@@ -24,19 +25,48 @@
   :documentation "https://github.com/parenworks/Fluxion/blob/main/GUIDE.org"
   :site "https://fluxion.paren.works/" :page "/work/fluxion" :image "fluxion.webp"
   :alt "Fluxion home page, with a stack of glowing layers and the words Live interfaces in Common Lisp"
-  :shown-on ("home" "software" "open-source"))
+  :shown-on ("home" "open-source" "platforms"))
+ (:id "cloak" :name "CLoak" :kind "open source" :category "IRC bouncer"
+  :status "Version 0.7.0" :licence "MIT" :accent "ice"
+  :summary "A self-hosted IRC bouncer that stays online and replays missed messages when you reconnect."
+  :commercial "Close your laptop and pick up the conversation on another device. CLoak keeps your place on each one."
+  :repository "https://github.com/parenworks/cloak"
+  :documentation "https://github.com/parenworks/cloak/blob/main/README.md"
+  :site "https://bouncer.paren.works/" :page "/work/cloak" :image "cloak.webp"
+  :alt "The CLoak public demo site showing a desktop and phone connected to IRC through the bouncer"
+  :shown-on ("home" "open-source" "platforms"))
  (:id "sextant" :name "Sextant" :kind "open source" :category "Developer tools"
   :status "Release 0.5.0" :licence "MIT" :accent "teal"
-  :summary "Language server and debugger for Common Lisp, for Emacs, Vim, Neovim and VS Code."
+  :summary "Inspect a running Common Lisp program, find the value that caused an error and resume from your editor."
   :repository "https://github.com/parenworks/sextant"
   :documentation "https://github.com/parenworks/sextant/blob/main/docs/FIRST-SESSION.org"
-  :shown-on ("software" "open-source"))
- (:id "clatter" :name "clatter.el" :kind "open source" :category "Communication"
+  :page "/projects/sextant" :image "sextant.webp"
+  :alt "Sextant in Emacs showing a type error beside the live stack frame where WEIGHT is NIL"
+  :shown-on ("software" "open-source" "tools"))
+ (:id "rhizome" :name "Rhizome" :kind "open source" :category "Linux desktop"
+  :status "Alpha" :licence "AGPL-3.0" :accent "gold"
+  :summary "A programmable window manager for River on Wayland. Change layouts and keyboard commands in Common Lisp while your applications keep running."
+  :repository "https://github.com/parenworks/rhizome"
+  :documentation "https://github.com/parenworks/rhizome/blob/main/README.org"
+  :page "/projects/rhizome" :image "rhizome.webp"
+  :alt "Rhizome's searchable application launcher over a dimmed desktop"
+  :shown-on ("open-source" "tools"))
+ (:id "hypomnema" :name "Hypomnema" :kind "open source" :category "Research and planning"
+  :status "In development" :licence "AGPL-3.0-or-later" :accent "mint"
+  :summary "A local notebook for writing, research and planning. Keep sources, notes, checklists and appointments together on your own machine."
+  :repository "https://github.com/parenworks/hypomnema"
+  :documentation "https://github.com/parenworks/hypomnema/blob/main/GUIDE.org"
+  :page "/projects/hypomnema" :image "hypomnema.webp"
+  :alt "A Hypomnema notebook with field recordings, linked notes and a checklist for a writing project"
+  :shown-on ("open-source" "tools"))
+ (:id "clatter" :name "Clatter" :kind "open source" :category "IRC for Emacs"
   :status "Release 0.9.0, on MELPA" :licence "MIT" :accent "teal"
-  :summary "IRCv3 client for Emacs, with several networks at once and no Emacs Lisp dependencies."
+  :summary "An IRCv3 client written in Emacs Lisp. Follow several networks at once, with a separate buffer for each conversation."
   :repository "https://github.com/parenworks/clatter.el"
   :documentation "https://github.com/parenworks/clatter.el/blob/main/GUIDE.org"
-  :shown-on ("software" "open-source"))
+  :page "/projects/clatter" :image "clatter.webp"
+  :alt "The same sample IRC conversation in Clatter with light and dark Emacs themes"
+  :shown-on ("software" "open-source" "tools"))
  (:id "gilt" :name "Gilt" :kind "open source" :category "Developer tools"
   :status "Release 0.19.0" :licence "MIT" :accent "teal"
   :summary "Git in the terminal: staging, history, rebasing and conflicts from one keyboard-driven screen."

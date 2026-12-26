@@ -87,10 +87,12 @@
     (:section :class "wrap section"
       (:div :class "heading"
         (:h2 "Selected work")
-        (:p "Our own product, and two of our open-source projects. Each one shows its true status."))
+        (:p "From inspection records to live communications, these are systems we build and use."))
       (:raw (feature (project "findfixprove")))
-      (:div :class "shows" (dolist (p (projects-on "home")) (:raw (showcase p))))
-      (:a :class "more" :href "/work" "See all our work" (:raw (icon "arrow"))))
+      (:div :class "shows three" (dolist (p (projects-on "home")) (:raw (showcase p))))
+      (:div :class "ways"
+        (:a :class "more" :href "/projects" "Explore our projects" (:raw (icon "arrow")))
+        (:a :class "more" :href "/work" "See all our work" (:raw (icon "arrow")))))
     (:section :class "wrap section"
       (:h2 "From first discussion to " (:em "ongoing support."))
       (:ol :class "process"
@@ -223,6 +225,97 @@
             (:a :class "more" :href "https://github.com/parenworks" "All repositories on GitHub" (:raw (icon "external")))))
     (:raw (call-to-action "Need help with one of our projects?" "We offer consultancy, integration help, sponsored development and commercial support for selected projects."))))
 
+;;; ------------------------------------------------------------ projects
+
+(defpage "/projects" ("Projects | Paren.Works"
+                      "Explore Kairos, Fluxion, CLoak, Sextant, Rhizome, Hypomnema and Clatter. See the software in use and find its guides and source code.")
+  (html
+    (:section :class "intro"
+      (:div :class "wrap heading"
+        (:div (:raw (label-html "open source")) (:h1 "Our " (:em "projects.")))
+        (:div
+          (:p :class "lead" "Kairos stores this site's project list. Fluxion serves the pages. We use Sextant to debug the Common Lisp behind both.")
+          (:nav :class "ways" :aria-label "Project sections"
+            (:a :class "more" :href "#infrastructure" "Infrastructure" (:raw (icon "arrow")))
+            (:a :class "more" :href "#tools" "Desktop and developer tools" (:raw (icon "arrow")))))))
+    (:section :class "wrap section first" :id "infrastructure"
+      (:h2 "Infrastructure")
+      (:div :class "shows three" (dolist (p (projects-on "platforms")) (:raw (showcase p :directory t)))))
+    (:section :class "wrap section" :id "tools"
+      (:h2 "Desktop and developer tools")
+      (:div :class "shows" (dolist (p (projects-on "tools")) (:raw (showcase p :directory t)))))
+    (:section :class "wrap section split"
+      (:h2 "More open source")
+      (:div (:p "Looking for Gilt, CLabber or a way to contribute? Our open-source list includes project status, licences and repository links.")
+            (:a :class "more" :href "/open-source" "All open-source projects" (:raw (icon "arrow")))))
+    (:raw (call-to-action "Could one of these tools help your team?"
+                          "Tell us what you want to build or connect. We can help with integration, training and development."))))
+
+(defmacro deftool (id (title description) guide &body sections)
+  "A project guide with a full-size screenshot and links from the register."
+  `(defpage ,(format nil "/projects/~A" id) (,title ,description)
+     (let ((p (project ,id)))
+       (html
+         (:section :class "intro"
+           (:div :class "wrap tool-intro"
+             (:div
+               (:raw (label-html (string-downcase (getf p :category))))
+               (:h1 (getf p :name))
+               (:p :class "lead" (getf p :summary))
+               (:raw (tags p))
+               (:div :class "actions"
+                 (:a :class "btn primary" :href (getf p :documentation) ,guide (:raw (icon "external")))
+                 (:a :class "btn" :href (getf p :repository) "Source code" (:raw (icon "external")))))
+             (:figure
+               (:a :class "shot" :href (project-picture p) (:raw (project-image p :eager t)))
+               (:figcaption (:a :href (project-picture p) "View full screenshot" (:raw (icon "external")))))))
+         (:div :class "wrap study"
+           ,@sections
+           (:a :class "more" :href "/projects" "All projects" (:raw (icon "arrow"))))))))
+
+(deftool "sextant" ("Sextant, a Common Lisp debugger and language server | Paren.Works"
+                    "Follow a value through a running Lisp program, inspect stack frames and use a restart in Emacs, Vim, Neovim or VS Code.")
+    "First session"
+  (:section (:h2 "A live debugging session")
+    (:p "A calculation has stopped because it expected a number. In the editor, Sextant shows the failing line beside the stack. The value of " (:code "WEIGHT") " is " (:code "NIL") ". Was it already missing when the caller passed it in?")
+    (:p "Move up a frame and inspect the same object. Once you know what happened, choose the program's " (:code "USE-WEIGHT") " restart to supply a number and continue the calculation."))
+  (:section (:h2 "Try the example")
+    (:p "Follow the first-session guide to build Sextant, then run " (:code "make demo") " in the project directory. The demo stops at a deliberate error and finishes with " (:code "Recovered: 36") "."))
+  (:section (:h2 "Choose your editor")
+    (:p "Sextant speaks the Language Server Protocol for editing and the Debug Adapter Protocol for debugging. The project includes clients for Emacs and Vim, with companion extensions for Neovim and VS Code.")))
+
+(deftool "rhizome" ("Rhizome, a programmable Wayland window manager | Paren.Works"
+                    "Explore a keyboard-driven Linux desktop with a Common Lisp window manager for the River Wayland compositor.")
+    "Setup guide"
+  (:section (:h2 "Divide the desktop")
+    (:p "River draws the windows. Rhizome decides where they go, which window has focus and what a keystroke does. Tile an editor beside a terminal, float a reference window or call up a scratchpad without leaving the keyboard."))
+  (:section (:h2 "Change a running session")
+    (:p "Open the live Lisp prompt and evaluate " (:code "*workspace-count*") " to see how many workspaces you have. The same prompt can run a command like " (:code "(switch-workspace 3)") " or redefine a layout.")
+    (:p "Use hooks to respond to new windows or changes of focus. The application launcher, window rules and keyboard commands are all part of the same programmable desktop."))
+  (:section (:h2 "Before you start")
+    (:p "Rhizome is alpha software. The setup guide covers River, Common Lisp dependencies and session startup. Try a nested session before switching your everyday desktop.")))
+
+(deftool "hypomnema" ("Hypomnema, a local notebook for research and planning | Paren.Works"
+                      "Write notes, connect sources and plan follow-up work in a personal notebook on your desktop, in a terminal or in a local web browser.")
+    "Notebook guide"
+  (:section (:h2 "From a source to a draft")
+    (:p "Start with a field recording. Attach it to a note, link the note to a reading list and add a checklist for the article you are writing. When you return to the draft, follow the link back to the original material."))
+  (:section (:h2 "Plan the next session")
+    (:p "Put an interview on the calendar or set aside an hour to review the transcript. The weekly view shows overlapping commitments side by side. Keep project decisions with the notes that led to them."))
+  (:section (:h2 "One local notebook")
+    (:p "Write in the desktop application, add a reference from the terminal or use the local web interface to plan the week. The notebook lives on your machine and needs no online account or subscription.")))
+
+(deftool "clatter" ("Clatter, IRC for Emacs | Paren.Works"
+                    "Connect Emacs to multiple IRC networks with clatter.el. Read channel history, follow conversations and reconnect through CLoak.")
+    "Clatter guide"
+  (:section (:h2 "IRC inside Emacs")
+    (:p "Clatter gives each channel and private conversation its own Emacs buffer. Switch between networks as you switch between files, search the conversation and use your usual editing commands to compose a reply."))
+  (:section (:h2 "Join a network")
+    (:p "With MELPA configured in Emacs 30.1 or later, use " (:code "M-x package-install") " and select " (:code "clatter") ". Run " (:code "M-x clatter-quick-connect") " to choose a server and nickname."))
+  (:section (:h2 "When you close Emacs")
+    (:p "Clatter can connect directly to IRC or through a bouncer. With " (:a :href "/work/cloak" "CLoak") ", the bouncer stays connected when you leave. Open Emacs again and Clatter shows the conversation you missed.")
+    (:a :class "more" :href "https://bouncer.paren.works/#demo" "Try the CLoak playback demo" (:raw (icon "external")))))
+
 ;;; ------------------------------------------------------------ work
 
 (defpage "/work" ("Our work | Paren.Works"
@@ -235,9 +328,9 @@
       (dolist (p (projects-on "business")) (:raw (feature p))))
     (:section :class "wrap section"
       (:h2 "Software engineering")
-      (:div :class "shows" (dolist (p (remove nil (projects-on "software") :key (lambda (p) (getf p :image)))) (:raw (showcase p))))
+      (:div :class "shows three" (dolist (p (projects-on "platforms")) (:raw (showcase p))))
       (:ul :class "grid four plain lined"
-        (dolist (p (remove nil (projects-on "software") :key (lambda (p) (not (getf p :image)))))
+        (dolist (p (projects-on "software"))
           (:li (:p :class "kind" (getf p :category))
                (:h3 (:a :href (or (getf p :page) (getf p :repository)) (getf p :name)))
                (:p (getf p :summary))))))
@@ -280,6 +373,16 @@
             (:p "It keeps maintenance records. It does not issue electrical certificates or condition reports, and it does not yet schedule recurring maintenance."))
   :technology ((:p "Common Lisp on a PostgreSQL database, with server-rendered pages that work on a phone. Features can be switched on or off for each customer."))
   :related ((:p (:a :href "/solutions#inspection" "Inspection and compliance") " and " (:a :href "/solutions#maintenance" "maintenance and asset management") ".")))
+
+(defcase "cloak" ("CLoak, a persistent IRC bouncer | Paren.Works"
+                   "How CLoak keeps an IRC conversation going across devices, with a live Fluxion operations console and optional Kairos storage.")
+  :overview ((:p "An IRC bouncer connects to the network on your behalf. You can shut down your computer without leaving your channels."))
+  :challenge ((:p "A phone and a laptop can be hours apart in the same conversation. Replaying the entire backlog on both makes it hard to find what is new."))
+  :approach ((:p "CLoak keeps a separate playback position for each client. Administrators can check which devices and networks are connected in a private, live console."))
+  :solution ((:p "In the " (:a :href "https://bouncer.paren.works/#demo" "playback demo") ", disconnect a simulated client, queue messages and reconnect. Only the client goes offline. The demo uses invented messages."))
+  :outcome ((:p "We run CLoak ourselves. It works with IRC clients including " (:a :href "/projects/clatter" "Clatter for Emacs") "."))
+  :technology ((:p "The bouncer is written in Common Lisp. " (:a :href "/work/fluxion" "Fluxion") " powers the console. An optional, separate " (:a :href "/work/kairos" "Kairos") " worker stores encrypted snapshots of recent messages, client positions and operational events. The MIT licence covers the bouncer; the worker uses AGPL-3.0-or-later."))
+  :related ((:p (:a :href "/consultancy" "Technical consultancy") " for self-hosted services and live monitoring.")))
 
 (defcase "fluxion" ("Fluxion, live web interfaces in Common Lisp | Paren.Works"
                     "Fluxion is an open-source web framework for live, server-rendered interfaces in Common Lisp.")
@@ -344,7 +447,7 @@
         (:p "The language can be extended to use the terms of your business, which keeps the code short and close to the way you describe the work. It has had a published standard since 1994, so code written years ago still runs.")
         (:p "It is a less common choice, and we say so. Where another technology fits better, or your team already has one, we will recommend that instead. Alongside it we use PostgreSQL, SQLite, Linux, Python and ordinary web standards.")
         (:p "We also build the tools we use: " (:a :href "https://fluxion.paren.works/" "Fluxion") " for web interfaces, " (:a :href "https://kairos.paren.works/" "Kairos") " for data with a history, and "
-            (:a :href "/open-source#sextant" "Sextant") " for writing and debugging the code.")))
+            (:a :href "/projects/sextant" "Sextant") " for writing and debugging the code.")))
     (:section :class "wrap section split" :id "handover"
       (:div (:h2 "Built to be handed over"))
       (:div (:p "Commissioning software from a small company is a matter of trust. This is how we protect you.")

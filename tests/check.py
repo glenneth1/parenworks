@@ -52,6 +52,16 @@ for path in pages:
     check(f"page {path}", not problems, problems)
 check("titles and descriptions are unique", len(titles) == len(descriptions) == len(pages))
 
+directory = bodies.get("/projects", "")
+for slug in ("sextant", "rhizome", "hypomnema", "clatter"):
+    path = "/projects/" + slug
+    page = bodies.get(path, "")
+    check(f"{slug} discoverable from the directory with a guide and screenshot",
+          path in directory and f"/images/{slug}.webp" in page and "/blob/main/" in page)
+check("CLoak links to the public site and demo",
+      all("/work/cloak" in bodies.get(path, "") for path in ("/", "/projects", "/open-source"))
+      and "https://bouncer.paren.works/#demo" in bodies.get("/work/cloak", ""))
+
 links = {html.unescape(h) for b in bodies.values() for h in re.findall(r"(?:href|src)=[\"']?([^\"' >]+)", b)}
 broken = []
 for link in sorted(l for l in links if l.startswith("/")):
