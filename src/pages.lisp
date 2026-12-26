@@ -303,9 +303,11 @@
                       "Write notes, connect sources and plan follow-up work in a personal notebook on your desktop, in a terminal or in a local web browser.")
     "Notebook guide"
   (:section (:h2 "From a source to a draft")
-    (:p "Start with a field recording. Attach it to a note, link the note to a reading list and add a checklist for the article you are writing. When you return to the draft, follow the link back to the original material."))
+    (:p "Start with a field recording. Attach it to a note, link the note to a reading list and add a checklist for the article you are writing. When you return to the draft, follow the link back to the original material.")
+    (:p "Try the " (:a :href "https://hypomnema.paren.works/#notebook" "sample notebook") " with a fictional observation. Link it to a project and schedule a task."))
   (:section (:h2 "Plan the next session")
-    (:p "Put an interview on the calendar or set aside an hour to review the transcript. The weekly view shows overlapping commitments side by side. Keep project decisions with the notes that led to them."))
+    (:p "Put an interview on the calendar or set aside an hour to review the transcript. The weekly view shows overlapping commitments side by side. Keep project decisions with the notes that led to them.")
+    (:p "Explore the " (:a :href "https://hypomnema.paren.works/#history" "project history timeline") " to see why a harbour chart release was blocked on Thursday and approved on Friday."))
   (:section (:h2 "One local notebook")
     (:p "Write in the desktop application, add a reference from the terminal or use the local web interface to plan the week. The notebook lives on your machine and needs no online account or subscription.")))
 

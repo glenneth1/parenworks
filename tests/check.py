@@ -61,7 +61,8 @@ for slug in ("sextant", "rhizome", "hypomnema", "clatter"):
 check("CLoak links to the public site and demo",
       all("/work/cloak" in bodies.get(path, "") for path in ("/", "/projects", "/open-source"))
       and "https://bouncer.paren.works/#demo" in bodies.get("/work/cloak", ""))
-for slug, fragment in (("sextant", "demo"), ("rhizome", "playground")):
+for slug, fragment in (("sextant", "demo"), ("rhizome", "playground"),
+                       ("hypomnema", "notebook"), ("hypomnema", "history")):
     site = f"https://{slug}.paren.works/"
     guide = f"/projects/{slug}"
     check(f"{slug} links to its website and {fragment}",

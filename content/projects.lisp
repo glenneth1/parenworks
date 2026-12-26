@@ -56,7 +56,7 @@
   :summary "A local notebook for writing, research and planning. Keep sources, notes, checklists and appointments together on your own machine."
   :repository "https://github.com/parenworks/hypomnema"
   :documentation "https://github.com/parenworks/hypomnema/blob/main/GUIDE.org"
-  :page "/projects/hypomnema" :image "hypomnema.webp"
+  :site "https://hypomnema.paren.works/" :page "/projects/hypomnema" :image "hypomnema.webp"
   :alt "A Hypomnema notebook with field recordings, linked notes and a checklist for a writing project"
   :shown-on ("open-source" "tools"))
  (:id "clatter" :name "Clatter" :kind "open source" :category "IRC for Emacs"
