@@ -62,12 +62,20 @@ check("CLoak links to the public site and demo",
       all("/work/cloak" in bodies.get(path, "") for path in ("/", "/projects", "/open-source"))
       and "https://bouncer.paren.works/#demo" in bodies.get("/work/cloak", ""))
 for slug, fragment in (("sextant", "demo"), ("rhizome", "playground"),
-                       ("hypomnema", "notebook"), ("hypomnema", "history")):
+                       ("hypomnema", "notebook"), ("hypomnema", "history"), ("clatter", "demo")):
     site = f"https://{slug}.paren.works/"
     guide = f"/projects/{slug}"
     check(f"{slug} links to its website and {fragment}",
           all(f'href="{site}"' in bodies.get(path, "") for path in ("/projects", guide, "/open-source"))
           and f'href="{site}#{fragment}"' in bodies.get(guide, ""))
+
+study = bodies.get("/work/sleevenotes", "")
+check("Sleevenotes is discoverable from the directory, work and both technology pages",
+      all('href="/work/sleevenotes"' in bodies.get(path, "")
+          for path in ("/projects", "/work", "/work/fluxion", "/work/kairos")))
+check("Sleevenotes links to the journal and dated catalogue views",
+      "/images/sleevenotes.webp" in study and all(f'href="https://sleevenotes.cc/{path}"' in study
+                                                  for path in ("", "albums", "albums/2024", "albums/2025")))
 
 links = {html.unescape(h) for b in bodies.values() for h in re.findall(r"(?:href|src)=[\"']?([^\"' >]+)", b)}
 broken = []

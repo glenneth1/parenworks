@@ -234,7 +234,7 @@
       (:div :class "wrap heading"
         (:div (:raw (label-html "open source")) (:h1 "Our " (:em "projects.")))
         (:div
-          (:p :class "lead" "Kairos stores this site's project list. Fluxion serves the pages. We use Sextant to debug the Common Lisp behind both.")
+          (:p :class "lead" "Kairos stores this site's project list. Fluxion serves the pages. See how the same two tools power " (:a :href "/work/sleevenotes" "Sleevenotes, an independent music journal") ".")
           (:nav :class "ways" :aria-label "Project sections"
             (:a :class "more" :href "#infrastructure" "Infrastructure" (:raw (icon "arrow")))
             (:a :class "more" :href "#tools" "Desktop and developer tools" (:raw (icon "arrow")))))))
@@ -315,7 +315,8 @@
                     "Connect Emacs to multiple IRC networks with clatter.el. Read channel history, follow conversations and reconnect through CLoak.")
     "Clatter guide"
   (:section (:h2 "IRC inside Emacs")
-    (:p "Clatter gives each channel and private conversation its own Emacs buffer. Switch between networks as you switch between files, search the conversation and use your usual editing commands to compose a reply."))
+    (:p "Clatter gives each channel and private conversation its own Emacs buffer. Switch between networks as you switch between files, search the conversation and use your usual editing commands to compose a reply.")
+    (:p "Try the " (:a :href "https://clatter.paren.works/#demo" "interactive Clatter demo") ". Leave a draft in a channel, switch to a private message and reconnect to catch up. The simulation runs in your browser without connecting to IRC."))
   (:section (:h2 "Join a network")
     (:p "With MELPA configured in Emacs 30.1 or later, use " (:code "M-x package-install") " and select " (:code "clatter") ". Run " (:code "M-x clatter-quick-connect") " to choose a server and nickname."))
   (:section (:h2 "When you close Emacs")
@@ -325,13 +326,16 @@
 ;;; ------------------------------------------------------------ work
 
 (defpage "/work" ("Our work | Paren.Works"
-                  "Business applications and software engineering by Paren.Works: FindFixProve, Fluxion, Kairos and more.")
+                  "Explore Paren.Works case studies in business applications, independent publishing and software engineering, including FindFixProve and Sleevenotes.")
   (html
     (:raw (intro "our work" "Practical applications. <em>Demonstrable engineering.</em>"
-                 "This is our own product and our open-source software. Screens show invented data. Customer work appears only with permission."))
+                 "Explore our products, websites and open-source software. We use sample data for demonstrations and show customer work only with permission."))
     (:section :class "wrap section first"
       (:h2 "Business applications")
       (dolist (p (projects-on "business")) (:raw (feature p))))
+    (:section :class "wrap section"
+      (:h2 "Independent publishing")
+      (dolist (p (projects-on "publishing")) (:raw (feature p))))
     (:section :class "wrap section"
       (:h2 "Software engineering")
       (:div :class "shows three" (dolist (p (projects-on "platforms")) (:raw (showcase p))))
@@ -380,6 +384,18 @@
   :technology ((:p "Common Lisp on a PostgreSQL database, with server-rendered pages that work on a phone. Features can be switched on or off for each customer."))
   :related ((:p (:a :href "/solutions#inspection" "Inspection and compliance") " and " (:a :href "/solutions#maintenance" "maintenance and asset management") ".")))
 
+(defcase "sleevenotes" ("Sleevenotes, a music journal built with Fluxion and Kairos | Paren.Works"
+                        "How a collection of Markdown reviews became an illustrated music journal with a catalogue readers can explore by year.")
+  :overview ((:p "In " (:a :href "https://sleevenotes.cc/beyond-the-sleeve" "Beyond the Sleeve") ", Glenn Thompson recalls reading the credits and essays on a record sleeve before the needle touched the vinyl. That ritual shaped the design of Sleevenotes."))
+  :challenge ((:p "A new review belongs on the front page. A reader returning to an older record may want to know what else Glenn was listening to at the time. Keeping a separate list for every year would give the writer another job with each review."))
+  :approach ((:p "We kept the existing Markdown files and article addresses. Each album gets an original Sleevenotes illustration. On a wide screen the sleeve stays beside the text as you read. On a phone it sits above the review."))
+  :solution ((:p "Open the " (:a :href "https://sleevenotes.cc/albums/2024" "catalogue through 2024") " and look for Kim Deal. Then switch to " (:a :href "https://sleevenotes.cc/albums/2025" "2025") ". The earlier reviews are still there, joined by bdrmm's microtonic.")
+             (:p "The dates refer to when Glenn reviewed each record, not when the album came out. The catalogue shows which reviews were available by then, not earlier drafts of the writing."))
+  :outcome ((:p "The site went live with 26 existing pages and 11 illustrated album reviews. The newest review leads the homepage automatically. Readers can browse the " (:a :href "https://sleevenotes.cc/albums" "full collection") " and read every article without JavaScript."))
+  :technology ((:p (:a :href "/work/fluxion" "Fluxion") " routes requests and serves complete HTML pages. At startup, the Common Lisp application reads the album index and adds each review to an in-memory " (:a :href "/work/kairos" "Kairos") " database in publication order. Each year link queries the catalogue as of that year's final review.")
+               (:p "The Markdown files remain the source of the articles. The writer can rebuild the catalogue from those files without running a separate database service."))
+  :related ((:p "We offer " (:a :href "/consultancy#lisp" "Common Lisp consultancy") " and " (:a :href "/solutions#applications" "bespoke application development") " for teams working with existing collections of content.")))
+
 (defcase "cloak" ("CLoak, a persistent IRC bouncer | Paren.Works"
                    "How CLoak keeps an IRC conversation going across devices, with a live Fluxion operations console and optional Kairos storage.")
   :overview ((:p "An IRC bouncer connects to the network on your behalf. You can shut down your computer without leaving your channels."))
@@ -397,7 +413,7 @@
   :approach ((:p "Keep the state and the logic on the server. When something changes, send the browser only the piece of the page that is different."))
   :solution ((:raw (bullets '("Components written as ordinary Lisp classes" "Reactive values that update whatever depends on them" "Page updates that keep the cursor and scroll position" "Sessions, routing, validation and protection against forged requests" "Database layers for PostgreSQL, SQLite and Kairos"))))
   :outcome ((:p "A 1.0 release candidate under the MIT licence. It runs this site, the Fluxion and Kairos sites, and the administration pages of our CLoak IRC bouncer.")
-            (:p (:a :href "/demo" "The live demonstration") " on this site is a Fluxion component."))
+            (:p (:a :href "/demo" "The live demonstration") " on this site is a Fluxion component. See how " (:a :href "/work/sleevenotes" "Sleevenotes") " uses the same framework to serve a music journal."))
   :technology ((:p "Common Lisp, with a small browser runtime generated from Parenscript. Updates travel over Server-Sent Events."))
   :related ((:p (:a :href "/consultancy#lisp" "Common Lisp consultancy") " and " (:a :href "/solutions#applications" "bespoke business applications") ".")))
 
@@ -407,7 +423,8 @@
   :challenge ((:p "Most business systems store only the present. When a value changes, the old one is gone, and the audit trail is whatever somebody remembered to log."))
   :approach ((:p "Record every change as a new fact. The current state is the latest view, and every earlier view stays available to the same queries."))
   :solution ((:raw (bullets '("Queries against any past transaction, or the full history" "Comparison of two moments to see what changed" "Datalog queries with rules and recursion" "Encryption at rest, and TLS with roles for remote access" "Export to DuckDB for reporting tools"))))
-  :outcome ((:p "Experimental, under the AGPL. We use it here for the project register, the live demonstration and enquiries sent through this site. We do not yet recommend it as the only store for critical records."))
+  :outcome ((:p "Experimental, under the AGPL. We use it here for the project register, the live demonstration and enquiries sent through this site. We do not yet recommend it as the only store for critical records.")
+            (:p "The " (:a :href "/work/sleevenotes" "Sleevenotes case study") " shows how to reconstruct a music catalogue by review date from Markdown files."))
   :technology ((:p "Common Lisp throughout, including storage, indexes and the query engine."))
   :related ((:p (:a :href "/consultancy#lisp" "Common Lisp consultancy") " and " (:a :href "/solutions#inspection" "systems that need a full audit history") ".")))
 

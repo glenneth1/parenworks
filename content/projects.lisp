@@ -1,5 +1,5 @@
 ;; The projects on the site, in the order they are listed. SHOWN-ON may hold
-;; "home", "business", "software", "open-source" and the two /projects
+;; "home", "business", "publishing", "software", "open-source" and the two /projects
 ;; sections, "platforms" and "tools". Restart after editing.
 ((:id "findfixprove" :name "FindFixProve" :kind "product" :category "Inspection and repair"
   :status "In development" :licence "Commercial" :accent "lime"
@@ -8,6 +8,14 @@
   :page "/work/findfixprove" :image "findfixprove.webp"
   :alt "FindFixProve work order list, with invented sites, teams and statuses"
   :shown-on ("business"))
+ (:id "sleevenotes" :name "Sleevenotes" :kind "website" :category "Music journalism"
+  :status "Live" :licence "MIT (site code)" :accent "gold"
+  :summary "An independent music journal with illustrated record sleeves and a catalogue you can browse by review date."
+  :commercial "Glenn Thompson writes in Markdown. Fluxion serves the reviews and Kairos lets readers look back through the collection."
+  :repository "https://github.com/glenneth1/sleevenotes.cc"
+  :site "https://sleevenotes.cc/" :page "/work/sleevenotes" :image "sleevenotes.webp"
+  :alt "Sleevenotes featuring a Yard Act review beside an orange illustrated sleeve and a vinyl record"
+  :shown-on ("publishing"))
  (:id "kairos" :name "Kairos" :kind "open source" :category "Database"
   :status "Experimental" :licence "AGPL-3.0-or-later" :accent "gold"
   :summary "An immutable database that can answer questions about any earlier moment, queried with Datalog."
@@ -64,7 +72,7 @@
   :summary "An IRCv3 client written in Emacs Lisp. Follow several networks at once, with a separate buffer for each conversation."
   :repository "https://github.com/parenworks/clatter.el"
   :documentation "https://github.com/parenworks/clatter.el/blob/main/GUIDE.org"
-  :page "/projects/clatter" :image "clatter.webp"
+  :site "https://clatter.paren.works/" :page "/projects/clatter" :image "clatter.webp"
   :alt "The same sample IRC conversation in Clatter with light and dark Emacs themes"
   :shown-on ("software" "open-source" "tools"))
  (:id "gilt" :name "Gilt" :kind "open source" :category "Developer tools"
