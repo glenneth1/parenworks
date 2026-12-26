@@ -4,6 +4,7 @@
 
 (defparameter *origin* "https://paren.works")
 (defparameter *email* "hello@paren.works")
+(defparameter *webchat* "https://web.libera.chat/#paren.works")
 (defparameter *available* t
   "Show the availability line on the Consultancy page. Set to NIL when fully booked.")
 (defvar *version* "0" "Changes with each build, so browsers fetch new styles.")
@@ -65,6 +66,8 @@
         (:nav :aria-labelledby "f2" (:h2 :id "f2" "Company")
               (:a :href "/work" "Our work") (:a :href "/about" "About") (:a :href "/privacy" "Privacy") (:a :href "/terms" "Terms of use"))
         (:nav :aria-labelledby "f3" (:h2 :id "f3" "Community")
+              (:a :href "/#community" "Join the conversation")
+              (:a :href *webchat* "#paren.works on Libera.Chat")
               (:a :href "/projects" "Projects") (:a :href "/open-source" "Open source") (:a :href "https://github.com/parenworks" "GitHub")
               (:a :href "https://fluxion.paren.works/" "Fluxion") (:a :href "https://kairos.paren.works/" "Kairos")
               (:a :href "https://bouncer.paren.works/" "CLoak")))

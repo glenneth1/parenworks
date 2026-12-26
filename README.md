@@ -28,6 +28,13 @@ after 12 months. To erase one sooner, add its reference or email address as a li
 
 Only `/demo` starts a session. Every other page works without cookies or JavaScript.
 
+## Community and support
+
+[Join the conversation](https://web.libera.chat/#paren.works) in **#paren.works on Libera.Chat**.
+We build our software in the open. Come and talk to us about Common Lisp, Emacs,
+our projects, or something you're building yourself. No installation required.
+For private enquiries, please use the [contact form](https://paren.works/contact).
+
 ## Project pages
 
 `/projects` groups the project register into `platforms` and `tools`.

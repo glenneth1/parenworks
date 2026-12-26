@@ -282,6 +282,7 @@ td:last-child:has(.btn), .running th:last-child { text-align: end; }
 .field label { font-weight: 620; color: var(--text); }
 .field label span { margin-inline-start: .6rem; font-weight: 400; font-size: .86rem; color: var(--muted); }
 .hint { font-size: .9rem; color: var(--muted); }
+#community .hint { margin-top: 1.2rem; }
 .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: .7rem .9rem; border: 1px solid color-mix(in srgb, var(--muted) 78%, transparent); border-radius: 9px; background: var(--panel); color: var(--text); font: inherit; font-size: 1rem; }
 .field textarea { resize: vertical; line-height: 1.55; }
 .bad input, .bad select, .bad textarea { border: 2px solid var(--coral); }

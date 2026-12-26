@@ -35,7 +35,7 @@
   :alt "Fluxion home page, with a stack of glowing layers and the words Live interfaces in Common Lisp"
   :shown-on ("home" "open-source" "platforms"))
  (:id "cloak" :name "CLoak" :kind "open source" :category "IRC bouncer"
-  :status "Version 0.7.0" :licence "MIT" :accent "ice"
+  :status "Version 0.7.1" :licence "MIT" :accent "ice"
   :summary "A self-hosted IRC bouncer that stays online and replays missed messages when you reconnect."
   :commercial "Close your laptop and pick up the conversation on another device. CLoak keeps your place on each one."
   :repository "https://github.com/parenworks/cloak"
@@ -68,7 +68,7 @@
   :alt "A Hypomnema notebook with field recordings, linked notes and a checklist for a writing project"
   :shown-on ("open-source" "tools"))
  (:id "clatter" :name "Clatter" :kind "open source" :category "IRC for Emacs"
-  :status "Release 0.9.0, on MELPA" :licence "MIT" :accent "teal"
+  :status "Release 0.10.0, on MELPA" :licence "MIT" :accent "teal"
   :summary "An IRCv3 client written in Emacs Lisp. Follow several networks at once, with a separate buffer for each conversation."
   :repository "https://github.com/parenworks/clatter.el"
   :documentation "https://github.com/parenworks/clatter.el/blob/main/GUIDE.org"

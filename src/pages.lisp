@@ -106,6 +106,18 @@
         (:div :class "actions"
           (:a :class "btn" :href "/about#technology" "Our engineering approach")
           (:a :class "btn" :href "https://github.com/parenworks" "View GitHub" (:raw (icon "external"))))))
+    (:section :class "band" :id "community" :aria-labelledby "community-title"
+      (:div :class "wrap split"
+        (:div
+          (:raw (label-html "community"))
+          (:h2 :id "community-title" "Join the " (:em "conversation."))
+          (:p (:strong "#paren.works") " on Libera.Chat"))
+        (:div
+          (:p "We build our software in the open. Come and talk to us about Common Lisp, Emacs, our projects, or something you're building yourself.")
+          (:p "Choose a nickname and join in your browser. No Discord account. No proprietary platform. No installation required.")
+          (:div :class "actions"
+            (:a :class "btn primary" :href *webchat* "Join the conversation" (:raw (icon "arrow"))))
+          (:p :class "hint" "Already using IRC? Connect to irc.libera.chat on port 6697 with TLS and enter " (:code "/join #paren.works") "."))))
     (:raw (call-to-action))))
 
 ;;; ------------------------------------------------------------ solutions
@@ -221,7 +233,7 @@
     (:section :class "wrap section split"
       (:div (:h2 "Contributing"))
       (:div (:p "Bug reports, questions and patches are welcome. Open an issue on the project's GitHub page first if the change is large, so we can agree the approach.")
-            (:p "You can also find us in " (:strong "#parenworks") " on Libera.Chat.")
+            (:p "You can also find us in " (:a :href *webchat* "#paren.works on Libera.Chat") ".")
             (:a :class "more" :href "https://github.com/parenworks" "All repositories on GitHub" (:raw (icon "external")))))
     (:raw (call-to-action "Need help with one of our projects?" "We offer consultancy, integration help, sponsored development and commercial support for selected projects."))))
 
@@ -602,7 +614,7 @@
             (:p "We usually reply within 24 hours.")
             (:h2 "Developers")
             (:p "Issues and patches: " (:a :href "https://github.com/parenworks" "github.com/parenworks"))
-            (:p "Chat: " (:strong "#parenworks") " on Libera.Chat")))
+            (:p "Chat: " (:a :href *webchat* "#paren.works on Libera.Chat"))))
         (:section :class "wrap section split" :id "questions"
           (:div (:h2 "Common questions"))
           (:div :class "questions"
