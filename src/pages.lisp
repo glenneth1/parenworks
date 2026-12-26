@@ -291,7 +291,8 @@
                     "Explore a keyboard-driven Linux desktop with a Common Lisp window manager for the River Wayland compositor.")
     "Setup guide"
   (:section (:h2 "Divide the desktop")
-    (:p "River draws the windows. Rhizome decides where they go, which window has focus and what a keystroke does. Tile an editor beside a terminal, float a reference window or call up a scratchpad without leaving the keyboard."))
+    (:p "River draws the windows. Rhizome decides where they go, which window has focus and what a keystroke does. Tile an editor beside a terminal, float a reference window or call up a scratchpad without leaving the keyboard.")
+    (:p "Try the " (:a :href "https://rhizome.paren.works/#playground" "layout playground") ". Switch between a grid, a master stack and a single frame, then select a window to bring it into focus. The simulation runs entirely in your browser."))
   (:section (:h2 "Change a running session")
     (:p "Open the live Lisp prompt and evaluate " (:code "*workspace-count*") " to see how many workspaces you have. The same prompt can run a command like " (:code "(switch-workspace 3)") " or redefine a layout.")
     (:p "Use hooks to respond to new windows or changes of focus. The application launcher, window rules and keyboard commands are all part of the same programmable desktop."))

@@ -48,7 +48,7 @@
   :summary "A programmable window manager for River on Wayland. Change layouts and keyboard commands in Common Lisp while your applications keep running."
   :repository "https://github.com/parenworks/rhizome"
   :documentation "https://github.com/parenworks/rhizome/blob/main/README.org"
-  :page "/projects/rhizome" :image "rhizome.webp"
+  :site "https://rhizome.paren.works/" :page "/projects/rhizome" :image "rhizome.webp"
   :alt "Rhizome's searchable application launcher over a dimmed desktop"
   :shown-on ("open-source" "tools"))
  (:id "hypomnema" :name "Hypomnema" :kind "open source" :category "Research and planning"
