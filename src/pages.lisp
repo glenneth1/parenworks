@@ -264,7 +264,9 @@
                (:p :class "lead" (getf p :summary))
                (:raw (tags p))
                (:div :class "actions"
-                 (:a :class "btn primary" :href (getf p :documentation) ,guide (:raw (icon "external")))
+                 (when (getf p :site)
+                   (:a :class "btn primary" :href (getf p :site) (format nil "Visit ~A" (getf p :name)) (:raw (icon "external"))))
+                 (:a :class (if (getf p :site) "btn" "btn primary") :href (getf p :documentation) ,guide (:raw (icon "external")))
                  (:a :class "btn" :href (getf p :repository) "Source code" (:raw (icon "external")))))
              (:figure
                (:a :class "shot" :href (project-picture p) (:raw (project-image p :eager t)))
@@ -280,7 +282,8 @@
     (:p "A calculation has stopped because it expected a number. In the editor, Sextant shows the failing line beside the stack. The value of " (:code "WEIGHT") " is " (:code "NIL") ". Was it already missing when the caller passed it in?")
     (:p "Move up a frame and inspect the same object. Once you know what happened, choose the program's " (:code "USE-WEIGHT") " restart to supply a number and continue the calculation."))
   (:section (:h2 "Try the example")
-    (:p "Follow the first-session guide to build Sextant, then run " (:code "make demo") " in the project directory. The demo stops at a deliberate error and finishes with " (:code "Recovered: 36") "."))
+    (:p "In the " (:a :href "https://sextant.paren.works/#demo" "interactive walkthrough") ", inspect the example frame and choose a replacement weight. The frame is simulated, but the Lisp restart runs on the server.")
+    (:p "For a live debugger session, follow the first-session guide to build Sextant, then run " (:code "make demo") " in the project directory. The demo stops at a deliberate error and finishes with " (:code "Recovered: 36") "."))
   (:section (:h2 "Choose your editor")
     (:p "Sextant speaks the Language Server Protocol for editing and the Debug Adapter Protocol for debugging. The project includes clients for Emacs and Vim, with companion extensions for Neovim and VS Code.")))
 

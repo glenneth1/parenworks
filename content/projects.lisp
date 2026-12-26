@@ -40,7 +40,7 @@
   :summary "Inspect a running Common Lisp program, find the value that caused an error and resume from your editor."
   :repository "https://github.com/parenworks/sextant"
   :documentation "https://github.com/parenworks/sextant/blob/main/docs/FIRST-SESSION.org"
-  :page "/projects/sextant" :image "sextant.webp"
+  :site "https://sextant.paren.works/" :page "/projects/sextant" :image "sextant.webp"
   :alt "Sextant in Emacs showing a type error beside the live stack frame where WEIGHT is NIL"
   :shown-on ("software" "open-source" "tools"))
  (:id "rhizome" :name "Rhizome" :kind "open source" :category "Linux desktop"

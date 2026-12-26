@@ -61,6 +61,10 @@ for slug in ("sextant", "rhizome", "hypomnema", "clatter"):
 check("CLoak links to the public site and demo",
       all("/work/cloak" in bodies.get(path, "") for path in ("/", "/projects", "/open-source"))
       and "https://bouncer.paren.works/#demo" in bodies.get("/work/cloak", ""))
+check("Sextant links to its website and walkthrough",
+      all('href="https://sextant.paren.works/"' in bodies.get(path, "")
+          for path in ("/projects", "/projects/sextant", "/open-source"))
+      and "https://sextant.paren.works/#demo" in bodies.get("/projects/sextant", ""))
 
 links = {html.unescape(h) for b in bodies.values() for h in re.findall(r"(?:href|src)=[\"']?([^\"' >]+)", b)}
 broken = []
