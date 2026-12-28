@@ -38,7 +38,7 @@ For private enquiries, please use the [contact form](https://paren.works/contact
 ## Project pages
 
 `/projects` groups the project register into `platforms`, `tools` and `next`.
-A `next` project is not released. It needs no `:page` or `:repository`.
+A `next` project is not released, and links to its own website if it has no `:page`.
 Set `:shown-on` in `content/projects.lisp` to choose where each entry appears.
 Use `home` for a homepage highlight, `business` or `publishing` for a feature
 on `/work`, `software` for a short listing on `/work`,
