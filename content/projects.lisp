@@ -69,12 +69,12 @@
   :shown-on ("open-source" "tools"))
  (:id "samefold" :name "Samefold" :kind "open source" :category "File sync"
   :status "In development" :licence "AGPL-3.0-or-later" :accent "coral"
-  :summary "Will keep your folders the same on the computers and phones you choose, with no account and no central server."
-  :commercial "There is nothing to download yet. Try the rules on two simulated devices and see how far we have got."
+  :summary "Keeps your folders the same on the computers you choose. Files go straight from one to another, with no account and no central server."
+  :commercial "If a file changes in two places, you see both versions and choose. It works between Linux computers, with a desktop app and a web page made in Fluxion. You can build it from source, for test files only for now."
   :repository "https://github.com/parenworks/samefold"
-  :documentation "https://github.com/parenworks/samefold/blob/main/PROTOCOL.org"
+  :documentation "https://github.com/parenworks/samefold/blob/main/README.org"
   :site "https://samefold.paren.works/" :image "samefold.webp"
-  :alt "Samefold home page, with the words Same folder, every device above a desktop and a laptop holding the same packing list"
+  :alt "The Samefold desktop app saying that everything is the same except one file, above lists of devices and folders"
   :shown-on ("next" "open-source"))
  (:id "clatter" :name "Clatter" :kind "open source" :category "IRC in Lisp"
   :status "Three clients and a library" :licence "MIT" :accent "teal"
