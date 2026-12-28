@@ -240,7 +240,7 @@
 ;;; ------------------------------------------------------------ projects
 
 (defpage "/projects" ("Projects | Paren.Works"
-                      "Explore Kairos, Fluxion, CLoak, Sextant, Rhizome, Hypomnema and Clatter. See the software in use and find its guides and source code.")
+                      "Explore Kairos, Fluxion, CLoak, Sextant, Rhizome, Hypomnema, Clatter and Samefold. See the software in use and find its guides and source code.")
   (html
     (:section :class "intro"
       (:div :class "wrap heading"
@@ -256,6 +256,9 @@
     (:section :class "wrap section" :id "tools"
       (:h2 "Desktop and developer tools")
       (:div :class "shows" (dolist (p (projects-on "tools")) (:raw (showcase p :directory t)))))
+    (:section :class "wrap section" :id "next"
+      (:h2 "In development")
+      (dolist (p (projects-on "next")) (:raw (feature p))))
     (:section :class "wrap section split"
       (:h2 "More open source")
       (:div (:p "Looking for Gilt, CLabber or a way to contribute? Our open-source list includes project status, licences and repository links.")
@@ -431,7 +434,7 @@
   :technology ((:p "Common Lisp, with a small browser runtime generated from Parenscript. Updates travel over Server-Sent Events."))
   :related ((:p (:a :href "/consultancy#lisp" "Common Lisp consultancy") " and " (:a :href "/solutions#applications" "bespoke business applications") ".")))
 
-(defcase "kairos" ("Kairos, a database that remembers | Paren.Works"
+(defcase "kairos" ("Kairos, see your data as it was | Paren.Works"
                    "Kairos is an open-source immutable database for Common Lisp that can be queried as of any earlier moment.")
   :overview ((:p "Kairos is our open-source database that keeps its history. Nothing is overwritten, so you can ask what was true at any recorded moment."))
   :challenge ((:p "Most business systems store only the present. When a value changes, the old one is gone, and the audit trail is whatever somebody remembered to log."))

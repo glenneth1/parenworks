@@ -210,7 +210,7 @@ td:last-child:has(.btn), .running th:last-child { text-align: end; }
 .intro .ways .icon { transform: rotate(90deg); }
 .intro .ways .more { margin-top: .75rem; }
 .study:has(> .more) section:last-of-type { border-bottom: 0; padding-bottom: .6rem; }
-.mint { --tint: var(--mint); } .gold { --tint: var(--gold); } .lime { --tint: var(--lime); } .teal { --tint: var(--accent); }
+.mint { --tint: var(--mint); } .gold { --tint: var(--gold); } .lime { --tint: var(--lime); } .coral { --tint: var(--coral); } .teal { --tint: var(--accent); }
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 2rem 5%; align-items: center; margin-top: 3rem; padding: clamp(1.4rem, 3.4vw, 2.9rem); padding-inline-end: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
   background: radial-gradient(ellipse 60% 90% at 100% 0, color-mix(in srgb, var(--tint) 13%, transparent), transparent), var(--panel); }
 .feature h3 { margin: .5rem 0 .9rem; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.05em; }

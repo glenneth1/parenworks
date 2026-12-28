@@ -169,14 +169,15 @@
                 (when site (:a :class "more" :href site :aria-label (format nil "Visit the ~A website" (getf project :name))
                                "Visit site" (:raw (icon "external"))))))))))
 
-(defun feature (project)
-  "A project given the full width."
+(defun feature (project &aux (page (or (getf project :page) (getf project :site))))
+  "A project given the full width. Without a page here, it leads to the project's own website."
   (spinneret:with-html-string
     (:article :class (format nil "feature ~A" (getf project :accent))
       (:div (:p :class "kind" (getf project :category))
-            (:h3 (:a :href (getf project :page) (getf project :name)))
+            (:h3 (:a :href page (getf project :name)))
             (:p :class "lead" (getf project :summary))
             (:p (getf project :commercial))
             (:raw (tags project))
-            (:a :class "btn" :href (getf project :page) (format nil "About ~A" (getf project :name)) (:raw (icon "arrow"))))
-      (:a :class "shot" :href (getf project :page) :tabindex "-1" :aria-hidden "true" (:raw (project-image project))))))
+            (:a :class "btn" :href page (format nil "~:[Visit~;About~] ~A" (getf project :page) (getf project :name))
+                (:raw (icon (if (getf project :page) "arrow" "external")))))
+      (:a :class "shot" :href page :tabindex "-1" :aria-hidden "true" (:raw (project-image project))))))

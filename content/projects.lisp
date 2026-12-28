@@ -1,6 +1,6 @@
 ;; The projects on the site, in the order they are listed. SHOWN-ON may hold
-;; "home", "business", "publishing", "software", "open-source" and the two /projects
-;; sections, "platforms" and "tools". Restart after editing.
+;; "home", "business", "publishing", "software", "open-source" and the three /projects
+;; sections, "platforms", "tools" and "next". Restart after editing.
 ((:id "findfixprove" :name "FindFixProve" :kind "product" :category "Inspection and repair"
   :status "In development" :licence "Commercial" :accent "lime"
   :summary "Follows every electrical finding from inspection to repair and sign-off, across many sites."
@@ -19,11 +19,11 @@
  (:id "kairos" :name "Kairos" :kind "open source" :category "Database"
   :status "Experimental" :licence "AGPL-3.0-or-later" :accent "gold"
   :summary "An immutable database that can answer questions about any earlier moment, queried with Datalog."
-  :commercial "A database that remembers. Ask what a record said last March, and see exactly what changed since."
+  :commercial "See your data as it was. Ask what a record said last March, and exactly what changed since."
   :repository "https://github.com/parenworks/kairos"
   :documentation "https://github.com/parenworks/kairos/blob/main/docs/API.org"
   :site "https://kairos.paren.works/" :page "/work/kairos" :image "kairos.webp"
-  :alt "Kairos home page, with a glowing ring and the words A database that remembers"
+  :alt "Kairos home page, with a glowing ring and the words See your data as it was"
   :shown-on ("home" "open-source" "platforms"))
  (:id "fluxion" :name "Fluxion" :kind "open source" :category "Web framework"
   :status "1.0 release candidate" :licence "MIT" :accent "mint"
@@ -67,6 +67,13 @@
   :site "https://hypomnema.paren.works/" :page "/projects/hypomnema" :image "hypomnema.webp"
   :alt "A Hypomnema notebook with field recordings, linked notes and a checklist for a writing project"
   :shown-on ("open-source" "tools"))
+ (:id "samefold" :name "Samefold" :kind "in development" :category "File sync"
+  :status "In development" :licence "Source not public yet" :accent "coral"
+  :summary "Will keep your folders the same on the computers and phones you choose, with no account and no central server."
+  :commercial "There is nothing to download yet. Try the rules on two simulated devices and see how far we have got."
+  :site "https://samefold.paren.works/" :image "samefold.webp"
+  :alt "Samefold home page, with the words Same folder, every device above a desktop and a laptop holding the same packing list"
+  :shown-on ("next"))
  (:id "clatter" :name "Clatter" :kind "open source" :category "IRC in Lisp"
   :status "Three clients and a library" :licence "MIT" :accent "teal"
   :summary "A family of IRC projects that began with CLatter in the terminal. Explore the Common Lisp library, the McCLIM prototype and the independent Emacs Lisp client."
